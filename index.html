@@ -1,0 +1,567 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sattamatka.lt Control Panel V21 — Star & History Extension</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#17324d;font-family:Arial,sans-serif}.app{max-width:1180px;margin:auto;padding:14px}.top{background:linear-gradient(135deg,#17324d,#2f5f87);color:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 8px 26px #17324d22}.top h1{font-size:22px;margin:0 0 4px}.top p{margin:0;opacity:.9;font-size:12px;line-height:1.4}.bar{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pill{border-radius:999px;padding:7px 10px;background:#ffffff18;border:1px solid #ffffff22;font-size:11px}.layout{display:grid;grid-template-columns:230px 1fr;gap:12px;margin-top:12px}.side{background:#fff;border-radius:16px;padding:10px;box-shadow:0 8px 26px #17324d12;height:max-content;position:sticky;top:10px}.navbtn{width:100%;text-align:left;border:0;background:#f1f5f8;color:#17324d;padding:11px;border-radius:10px;font-weight:800;margin-bottom:6px;cursor:pointer;font-size:12px}.navbtn.active{background:#087f5b;color:#fff}.main{min-width:0}.card{background:#fff;border-radius:16px;padding:15px;box-shadow:0 8px 26px #17324d12;margin-bottom:12px}.card h2{margin:0 0 5px;font-size:18px}.muted{color:#6e7e8e;font-size:12px;line-height:1.45}label{display:block;font-size:12px;font-weight:800;margin:9px 0 5px}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #ccd8e1;border-radius:9px;background:#fff;color:#17324d;font-size:14px}textarea{min-height:110px;resize:vertical}.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.btn{border:0;border-radius:9px;padding:10px 13px;background:#087f5b;color:#fff;font-weight:800;font-size:12px;cursor:pointer}.btn.blue{background:#2f5f87}.btn.red{background:#c62828}.btn.orange{background:#b66a00}.btn.ghost{background:#edf2f6;color:#17324d}.status{white-space:pre-wrap;background:#eef5fb;border-radius:11px;padding:11px;font-size:12px;line-height:1.45;min-height:48px;margin-bottom:12px;word-break:break-word}.status.ok{background:#e7f8ee;color:#075d2b}.status.err{background:#fff0f0;color:#8d1e1e}.note{background:#f7f9fb;border:1px solid #dfe7ed;padding:10px;border-radius:10px;font-size:11px;line-height:1.45}.success{background:#edf9f1;border-color:#c7e8d2}.section{display:none}.section.active{display:block}.weekWrap{overflow:auto;border:1px solid #dbe4ea;border-radius:10px;margin-top:12px}.weekTable{width:100%;border-collapse:collapse;font-size:11px;min-width:760px}.weekTable th,.weekTable td{border:1px solid #dbe4ea;padding:6px;vertical-align:middle;text-align:center}.weekTable th{background:#e8f1f7;font-weight:900}.weekTable input[type=text]{padding:7px;font-size:12px}.weekTable input[type=checkbox]{width:auto}.rowday{font-weight:900;white-space:nowrap}.list{margin-top:10px}.listItem{padding:8px 0;border-bottom:1px solid #e6edf2;font-size:11px}.weekListRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.weekListRow .weekText{flex:1;min-width:230px}.weekListRow .btn{flex-shrink:0}.badge{display:inline-block;border-radius:999px;padding:3px 7px;font-size:9px;font-weight:900;background:#e9eff4}.badge.ok{background:#e5f6ec;color:#0b6336}.badge.warn{background:#fff0d7;color:#9a5a00}.latestGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.latestItem{border:1px solid #dbe4ea;border-radius:10px;padding:10px;background:#fbfdfe}.latestItem input{margin-bottom:6px}.checkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.checkbox{border:1px solid #dbe5eb;padding:8px;border-radius:9px;background:#fafcfd;font-size:11px;font-weight:800}.checkbox input{width:auto;margin-right:5px}@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:6px}.navbtn{margin:0}}@media(max-width:650px){.g2,.g3,.g4{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}}
+.batchList{display:grid;gap:7px}.batchRow{display:grid;grid-template-columns:1.35fr 1.5fr auto;gap:7px;align-items:center;background:#f7f9fc;border:1px solid #dce5ee;border-radius:10px;padding:7px}.batchRow input[type=text],.batchRow input:not([type]){width:100%;min-width:0}@media(max-width:760px){.batchRow{grid-template-columns:1fr}.batchRow .checkbox{font-size:11px}}</style><style id="v13-theme">
+:root{--navy:#16345f;--blue:#0d72d8;--sky:#e8f5ff;--line:#b9d9ef;--text:#17324d}
+body{background:linear-gradient(180deg,#06111f 0,#0c1d32 150px,#eef8ff 150px,#f6fbff 100%)!important;color:var(--text)!important}
+.app{max-width:1280px!important}
+.top{background:linear-gradient(135deg,#092448,#174979 58%,#0d72d8)!important;color:#fff!important;border-bottom:3px solid #7dd3fc!important;box-shadow:0 8px 28px rgba(7,33,65,.25)!important}
+.top h1,.top p{color:#fff!important}
+.side{background:#102a4d!important;border-right:0!important;border-radius:14px!important;padding:8px!important;box-shadow:0 8px 24px rgba(11,42,77,.16)!important}
+.navbtn{background:#17385f!important;color:#eaf7ff!important;border:1px solid #315b87!important;border-radius:10px!important}
+.navbtn:hover,.navbtn.active{background:linear-gradient(135deg,#0f6fd2,#138df0)!important;color:#fff!important;border-color:#7dd3fc!important;box-shadow:0 5px 14px rgba(14,116,222,.25)!important}
+.card{border:1px solid #c7e2f4!important;border-radius:16px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 8px 26px rgba(9,45,80,.08)!important}
+.card h2{color:#113867!important}
+.status{border-radius:12px!important;background:#e9f6ff!important;border-color:#aad8f6!important;color:#12456d!important}
+.btn{background:linear-gradient(135deg,#133f75,#0e72d7)!important;color:#fff!important;border:0!important;border-radius:10px!important}
+.btn.blue{background:linear-gradient(135deg,#0d72d8,#10a4f4)!important}.btn.red{background:linear-gradient(135deg,#b91c1c,#ef4444)!important}
+input,select,textarea{border-color:#bcd9eb!important;background:#fbfdff!important;color:#17324d!important}
+.checkbox{background:#f1f8fe!important;border-color:#c8e1f2!important}
+.smartCard{border:2px solid #8ecbed!important;background:linear-gradient(180deg,#fff,#f5fbff)!important}
+.smartTimingHead{margin-top:14px;padding:9px 11px;border-radius:11px;background:#e7f5ff;border:1px solid #bfe1f5;color:#153b63;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.smartTimings{display:grid;gap:7px;margin-top:8px}.smartTimingRow{display:grid;grid-template-columns:1.6fr 1fr auto 1fr;gap:7px;align-items:center;padding:8px;background:#fbfdff;border:1px solid #d5e7f3;border-radius:10px}.smartTimingRow>div{display:flex;flex-direction:column;gap:2px}.smartTimingRow input{margin:0}.tiny{display:block;font-size:9px;color:#607d98;margin-top:3px}@media(max-width:760px){.smartTimingRow{grid-template-columns:1fr 1fr auto 1fr;font-size:10px}.smartTimingHead{align-items:flex-start;flex-direction:column}}
+</style><style id="blank-close-readability">.weekTable input[data-f="cc"],.weekTable input[data-hf="cc"]{width:20px;min-width:20px;height:20px;accent-color:#b51f32}label.checkbox{line-height:1.35}</style></head><body><div id="safeSaveNotice" style="margin:12px;padding:12px;border:1px solid #19a974;border-radius:10px;background:#eafaf3;color:#145c40;font-weight:700">SAFE SAVE ON: खाली Open/Jodi/Close fields पुराने saved numbers को overwrite नहीं करेंगे। नया valid number ही पुराने number को replace करेगा।</div><div class="app"><div class="top"><h1>🔧 Sattamatka.lt Control Panel V20</h1><p>Working result flow + smart automation + old panel ke main controls. Quick Publish Panel + Jodi ko ek saath sync karta hai. Week Manager database + chart ke liye nayi week space ready karta hai. Old panel ke main controls bhi included hain.</p><div class="bar"><span class="pill" id="connPill">DATABASE: CONFIGURED</span><span class="pill" id="authPill">ADMIN SESSION: LOGIN WHEN NEEDED</span><button class="btn ghost" id="testBtn">Test Database</button><button class="btn ghost" id="loginBtn">Login / Refresh Session</button></div></div><div class="layout"><nav class="side" id="nav"><button class="navbtn active" data-sec="quick">⚡ Quick Publish</button><button class="navbtn" data-sec="batch">🚀 Batch Publish</button><button class="navbtn" data-sec="results">📝 Result Editor</button><button class="navbtn" data-sec="weeks">📅 Week Manager</button><button class="navbtn" data-sec="stars">⭐ Star / Unstar Cells</button><button class="navbtn" data-sec="red">🔴 Red Control</button><button class="navbtn" data-sec="golden">🎯 Golden Ank</button><button class="navbtn" data-sec="updates">📰 Days Updates</button><button class="navbtn" data-sec="loading">⏳ Loading Control</button><button class="navbtn" data-sec="smart">🧠 Smart Market Automation</button><button class="navbtn" data-sec="holiday">🗓️ Holiday</button><button class="navbtn" data-sec="latest">✎ Latest Updates</button><button class="navbtn" data-sec="header">📌 Chart Heading Result</button><button class="navbtn" data-sec="live">⚡ Live Queue</button><button class="navbtn" data-sec="cloud">☁️ Cloud / Read Test</button><button class="navbtn" data-sec="history">🗂 Historical Data</button><button class="navbtn" data-sec="audit">🔍 Market Audit</button><button class="navbtn" data-sec="health">🩺 Control Health</button></nav><main class="main"><div id="status" class="status">READY</div>
+<section id="quick" class="section active card"><h2>⚡ Quick Publish</h2><div class="muted">Ek market, ek date. Save karte hi Panel + Jodi + market card ke liye rows update hongi.</div><label>Market</label><select id="qMarket"><option value="kuber-matka-day">KUBER MATKA DAY</option><option value="new-madhur">NEW MADHUR</option><option value="milan-day">MILAN DAY</option><option value="kalyan">KALYAN</option><option value="rajdhani-day">RAJDHANI DAY</option><option value="time-bazar">TIME BAZAR</option><option value="kuber-matka-night">KUBER MATKA NIGHT</option><option value="new-madhur-night">NEW MADHUR NIGHT</option><option value="milan-night">MILAN NIGHT</option><option value="kalyan-night">KALYAN NIGHT</option><option value="rajdhani-night">RAJDHANI NIGHT</option><option value="main-bazar">MAIN BAZAR</option><option value="milan-express">MILAN EXPRESS</option><option value="milan-express-night">MILAN EXPRESS NIGHT</option></select><div class="g4"><div><label>Date</label><input id="qDate" type="date"></div><div><label>Open Panel</label><input id="qOpen" placeholder="590"></div><div><label>Jodi</label><input id="qJodi" placeholder="45"></div><div><label>Close Panel</label><input id="qClose" placeholder="780"></div></div><div class="g2"><div><label>Week Start (Monday)</label><input id="qStart" type="date"></div><div><label>Week End (Sunday)</label><input id="qEnd" type="date"></div></div><label>Week Label</label><input id="qLabel"><div class="checkgrid" style="margin-top:8px"><label class="checkbox"><input type="checkbox" id="qRedOpen">Red Open</label><label class="checkbox"><input type="checkbox" id="qRedJodi">Red Jodi</label><label class="checkbox"><input type="checkbox" id="qRedClose">Red Close</label><label class="checkbox"><input type="checkbox" id="qClearClose">Clear saved Close if field is blank</label></div><div class="checkgrid" style="margin-top:8px"><label class="checkbox"><input type="checkbox" id="qAutoHeader" checked>Auto Chart Heading</label><label class="checkbox"><input type="checkbox" id="qAutoLatest" checked>Auto Latest Update</label><label class="checkbox"><input type="checkbox" id="qAutoDaysJodi" checked>Auto Jodi → Days Update</label><label class="checkbox"><input type="checkbox" id="qAutoLoading">Show Loading During Publish</label></div><div class="g2" style="margin-top:8px"><div><label>Latest Update Title</label><input id="qLatestTitle" placeholder="KALYAN RESULT"></div><div><label>Latest Update Message</label><input id="qLatestText" placeholder="KALYAN RESULT — 123-45-678"></div></div><div class="actions"><button class="btn" id="qSave">🚀 ONE-CLICK PUBLISH ALL</button><button class="btn blue" id="qPublishNext">🚀 PUBLISH & NEXT MARKET</button><button class="btn blue" id="qRead">🔎 READ CURRENT</button><button class="btn red" id="qLoading">⏳ START LOADING</button></div><div class="note" style="margin-top:10px"><b>ONE-CLICK:</b> Market Card + Panel + Jodi + Chart Heading + Latest Update ek saath. Optional full-page loading publish ke dauran automatically ON/OFF hoga. Smart Market Loading alag se non-blocking hai.</div></section>
+<section id="batch" class="section card"><h2>🚀 Batch Publish — All Ready Markets</h2><div class="muted">Ek hi date par multiple markets ke results bharo. Sirf checked markets publish honge. Har selected market mein Panel + Jodi + optional Heading + Latest Update ek saath save hoga.</div><div class="g3"><div><label>Batch Date</label><input id="bDate" type="date"></div><div><label>Batch Latest Update</label><select id="bAutoLatest"><option value="1">ON</option><option value="0">OFF</option></select></div><div><label>Batch Chart Heading</label><select id="bAutoHeader"><option value="1">ON</option><option value="0">OFF</option></select></div></div><div id="batchList" class="batchList" style="margin-top:10px"></div><div class="actions"><button class="btn blue" id="batchFill">LOAD CURRENT RESULTS</button><button class="btn" id="batchPublish">🚀 PUBLISH CHECKED MARKETS</button><button class="btn ghost" id="batchClear">CLEAR</button></div><div id="batchStatus" class="note" style="margin-top:10px">Select markets and enter results, then publish.</div></section><section id="results" class="section card"><h2>📝 Result Editor</h2><div class="muted">V5 ka working flow, ab Panel/Jodi linked.</div><label>Market</label><select id="rMarket"><option value="kuber-matka-day">KUBER MATKA DAY</option><option value="new-madhur">NEW MADHUR</option><option value="milan-day">MILAN DAY</option><option value="kalyan">KALYAN</option><option value="rajdhani-day">RAJDHANI DAY</option><option value="time-bazar">TIME BAZAR</option><option value="kuber-matka-night">KUBER MATKA NIGHT</option><option value="new-madhur-night">NEW MADHUR NIGHT</option><option value="milan-night">MILAN NIGHT</option><option value="kalyan-night">KALYAN NIGHT</option><option value="rajdhani-night">RAJDHANI NIGHT</option><option value="main-bazar">MAIN BAZAR</option><option value="milan-express">MILAN EXPRESS</option><option value="milan-express-night">MILAN EXPRESS NIGHT</option></select><div class="g3"><div><label>Date</label><input id="rDate" type="date"></div><div><label>Day</label><select id="rDay"><option value="Mon">Mon</option><option value="Tue">Tue</option><option value="Wed">Wed</option><option value="Thu">Thu</option><option value="Fri">Fri</option><option value="Sat">Sat</option><option value="Sun">Sun</option></select></div><div><label>Chart Type</label><select id="rType"><option value="both">Both (Recommended)</option><option value="both">Panel + Jodi (Recommended)</option><option value="panel">Panel only</option><option value="jodi">Jodi only</option></select></div></div><div class="g3"><div><label>Open Panel</label><input id="rOpen"></div><div><label>Jodi</label><input id="rJodi"></div><div><label>Close Panel</label><input id="rClose"><label class="checkbox"><input id="rClearClose" type="checkbox">Leave Close blank (do not show **)</label></div></div><div class="g2"><div><label>Week Start</label><input id="rStart" type="date"></div><div><label>Week End</label><input id="rEnd" type="date"></div></div><label>Week Label</label><input id="rLabel"><div class="actions"><button class="btn" id="rSave">💾 SAVE ROW</button><button class="btn blue" id="rRead">🔎 READ ROW</button></div></section>
+<section id="weeks" class="section card"><h2>📅 Week Manager</h2><div class="muted">Sabhi markets ke pichhle 2 mahine ke weeks ko load/edit/delete karein ya isi window mein missing week create karein. Yeh missing database rows banata hai, phir aap sabhi days fill kar sakte hain. Use CREATE NEXT WEEK + OPEN EDITOR to detect the latest saved week, create the following 7-day rows, and open them ready for data entry. Public Jodi/Panel chart will append the new week after the existing history.</div><div class="g4"><div><label>Market</label><select id="wMarket"><option value="kuber-matka-day">KUBER MATKA DAY</option><option value="new-madhur">NEW MADHUR</option><option value="milan-day">MILAN DAY</option><option value="kalyan">KALYAN</option><option value="rajdhani-day">RAJDHANI DAY</option><option value="time-bazar">TIME BAZAR</option><option value="kuber-matka-night">KUBER MATKA NIGHT</option><option value="new-madhur-night">NEW MADHUR NIGHT</option><option value="milan-night">MILAN NIGHT</option><option value="kalyan-night">KALYAN NIGHT</option><option value="rajdhani-night">RAJDHANI NIGHT</option><option value="main-bazar">MAIN BAZAR</option><option value="milan-express">MILAN EXPRESS</option><option value="milan-express-night">MILAN EXPRESS NIGHT</option></select></div><div><label>Mode</label><select id="wMode"><option value="both">Panel + Jodi</option><option value="panel">Panel only</option><option value="jodi">Jodi only</option></select></div><div><label>Week Start</label><input id="wStart" type="date"></div><div><label>Week End</label><input id="wEnd" type="date"></div></div><label>Week Label</label><input id="wLabel"><div class="actions"><button class="btn" id="wPrepare">➕ CREATE NEW WEEK SPACE</button><button class="btn orange" id="wCreateTargetAll">🧱 CREATE 12–18 OCT WEEK FOR ALL 12 MARKETS</button><button class="btn blue" id="wLoad">🔎 LOAD WEEK</button><button class="btn orange" id="wCopy">📋 COPY PREVIOUS WEEK</button><button class="btn blue" id="wNext">⏭ AUTO NEXT WEEK</button><button class="btn" id="wExtendLatest">➕ CREATE NEXT WEEK + OPEN EDITOR</button><button class="btn ghost" id="wScan">LIST WEEKS</button><button class="btn blue" id="wBackup">⬇ BACKUP SELECTED WEEK</button><button class="btn red" id="wDelete">🗑 DELETE SELECTED WEEK</button></div><div class="note" style="margin-top:8px">Delete applies only to the selected market, week start, and current Mode (Panel + Jodi / Panel only / Jodi only). Each delete requires confirmation. Rows with saved numbers will be counted before deletion. Use BACKUP SELECTED WEEK first if you want a copy; backup only downloads a file and does not change Supabase.</div><div class="note" style="margin-top:10px;border:2px solid #d79b35;background:#fff8e6;color:#4d3a10">
+<b>PDF data import — KUBER MATKA NIGHT only</b><br>
+Source week: 05/10/2026 to 11/10/2026. This updates only that one Kuber Matka Night week in Supabase (Panel + Jodi), then verifies the saved rows. Sunday remains blank as shown in the supplied PDF. Other markets and weeks are not changed.<br>
+<button type="button" class="btn orange" id="importKuberPdfWeek" style="margin-top:8px">⬇ IMPORT PDF WEEK TO KUBER MATKA NIGHT</button>
+</div><div id="weekEditor" class="weekWrap" style="display:none"></div><div id="weekList" class="list"></div><div class="note success" style="margin-top:10px"><b>New week space:</b> Supabase mein missing date rows create hoti hain. Public Jodi + Panel chart existing history ko overwrite kiye bina missing week ko chart ke end mein add karega.</div></section>
+<section id="stars" class="section card"><h2>⭐ Chart Star / Unstar Control</h2><div class="muted">Kisi bhi market ki kisi bhi date par Open, Jodi ya Close ko star laga kar chhupa sakte hain. Star hatane par saved/database ya original historical template ka number dobara dikhaya jayega. Is control se actual result row delete ya overwrite nahi hota.</div><div class="g3"><div><label>Market</label><select id="sMarket"></select></div><div><label>Date</label><input id="sDate" type="date"></div><div><label>Target Chart</label><select id="sTarget"><option value="panel">Panel Chart (Open / Jodi / Close)</option><option value="jodi">Jodi Chart (Jodi only)</option></select></div></div><div class="checkgrid" style="margin-top:10px"><label class="checkbox"><input id="sStarOpen" type="checkbox">⭐ Star Open</label><label class="checkbox"><input id="sStarJodi" type="checkbox">⭐ Star Jodi</label><label class="checkbox"><input id="sStarClose" type="checkbox">⭐ Star Close</label></div><div class="actions"><button class="btn blue" id="sLoad">🔎 LOAD STAR SETTINGS</button><button class="btn" id="sSave">💾 SAVE STAR / UNSTAR</button><button class="btn ghost" id="sClear">↩ REMOVE ALL STARS FOR THIS DATE</button></div><div class="note" style="margin-top:10px"><b>How to use:</b> Market + date + chart select karein. Star checkbox ON karne par public chart mein us slot par <b>**</b> dikhega; checkbox OFF karke Save karne par star hat jayega. Jodi Chart target mein Open/Close options disabled hain.</div></section><section id="red" class="section card"><h2>🔴 Red Number Control</h2><div class="muted">Exact market/date row load karke red flags independently save karo.</div><div class="g3"><div><label>Market</label><select id="xMarket"><option value="kuber-matka-day">KUBER MATKA DAY</option><option value="new-madhur">NEW MADHUR</option><option value="milan-day">MILAN DAY</option><option value="kalyan">KALYAN</option><option value="rajdhani-day">RAJDHANI DAY</option><option value="time-bazar">TIME BAZAR</option><option value="kuber-matka-night">KUBER MATKA NIGHT</option><option value="new-madhur-night">NEW MADHUR NIGHT</option><option value="milan-night">MILAN NIGHT</option><option value="kalyan-night">KALYAN NIGHT</option><option value="rajdhani-night">RAJDHANI NIGHT</option><option value="main-bazar">MAIN BAZAR</option><option value="milan-express">MILAN EXPRESS</option><option value="milan-express-night">MILAN EXPRESS NIGHT</option></select></div><div><label>Chart</label><select id="xType"><option value="both">Panel + Jodi (Recommended)</option><option value="panel">Panel only</option><option value="jodi">Jodi only</option></select></div><div><label>Date</label><input id="xDate" type="date"></div></div><div class="checkgrid"><label class="checkbox"><input id="xRedOpen" type="checkbox">Open Red</label><label class="checkbox"><input id="xRedJodi" type="checkbox">Jodi Red</label><label class="checkbox"><input id="xRedClose" type="checkbox">Close Red</label></div><div class="actions"><button class="btn blue" id="xLoad">LOAD ROW</button><button class="btn red" id="xSave">SAVE RED SETTINGS</button></div></section>
+<section id="golden" class="section card"><h2>🎯 Golden Ank</h2><div class="muted">Independent control — result updates se alag.</div><label>Golden Ank Value</label><input id="gValue" placeholder="A - Z - 1 - 6"><div class="actions"><button class="btn" id="gSave">UPDATE GOLDEN ANK</button><button class="btn blue" id="gLoad">LOAD CURRENT</button><button class="btn red" id="gClear">CLEAR</button></div></section>
+<section id="updates" class="section card"><h2>📰 Days Updates</h2><div class="muted">Website ke manual ticker ka text.</div><label>Days Updates Message</label><textarea id="uValue" placeholder="LATEST UPDATE - 4 | MAIN UPDATE - 2 | NEW INFO - 0"></textarea><div class="actions"><button class="btn" id="uSave">UPDATE DAYS UPDATES</button><button class="btn blue" id="uLoad">LOAD CURRENT</button></div></section>
+<section id="loading" class="section card"><h2>⏳ Loading Control</h2><div class="muted">Website loading state, message aur auto-hide. Same core controls public website par apply hote hain.</div><div class="g2"><div><label>Loading State (queue/message)</label><select id="lEnabled"><option value="1">ON — UPDATING</option><option value="0">OFF — SHOW RESULT</option></select></div><div><label>Auto-hide Seconds</label><input id="lAuto" type="number" min="0" max="300" value="10"></div></div><label style="display:flex;align-items:center;gap:9px;margin:10px 0;padding:12px;border:1px solid #f0b5b5;border-radius:10px;background:#fff5f5"><input id="lFullPage" type="checkbox" style="width:20px;height:20px"> Full Page Loading (manual emergency option only)</label><div class="tiny" style="margin-bottom:10px">OFF rahega to sirf scheduled market ki loading dikhegi; poori website block nahi hogi.</div><label>Loading Message</label><input id="lMessage" value="RESULT UPDATING — PLEASE WAIT..."><div class="actions"><button class="btn red" id="lStart">START LOADING</button><button class="btn" id="lStop">STOP LOADING / SHOW RESULT</button><button class="btn blue" id="lSave">SAVE SETTINGS</button><button class="btn ghost" id="lLoad">LOAD CURRENT</button></div></section>
+<section id="smart" class="section card smartCard"><h2>🧠 Smart Market Automation</h2>
+<div class="muted">Recommended mode: website ko full-screen waiting par nahi bhejega. Market ke actual timing ke 10 minute pehle sirf usi market par <b>UPDATING</b> badge + Latest Update queue dikhegi. Result partial ho to wahi partial result dikhega; close aane par full result automatically reflect hoga.</div>
+<div class="g3" style="margin-top:10px">
+<div><label>Smart Market Loading</label><select id="smartEnabled"><option value="1">ON — RECOMMENDED</option><option value="0">OFF</option></select></div>
+<div><label>Pre-update Window</label><input id="smartPre" type="number" min="0" max="60" value="10"><div class="tiny">Market time se itne minute pehle.</div></div>
+<div><label>Final Result Linger</label><input id="smartPost" type="number" min="0" max="60" value="10"><div class="tiny">Close ke baad itne minute tak smart item visible.</div></div>
+</div>
+<div class="smartTimingHead"><b>Market Timings</b><span class="tiny">Ye public website ke current timings ke saath sync hain. Inhe sirf timing change hone par edit karein.</span></div>
+<div id="smartTimings" class="smartTimings"></div>
+<div class="actions"><button class="btn" id="smartSave">💾 SAVE SMART SETTINGS</button><button class="btn blue" id="smartLoad">🔎 LOAD CURRENT SETTINGS</button><button class="btn ghost" id="smartReset">↺ RESET DEFAULT TIMINGS</button></div>
+<div class="note"><b>Important:</b> Old <b>Full Page Loading</b> control neeche ab bhi available hai. Smart mode alag hai aur consumer ki puri website ko block nahi karta.</div>
+</section>
+<section id="holiday" class="section card"><h2>🗓️ Holiday Control</h2><div class="muted">Market-wise holiday with date + message.</div><div class="g3"><div><label>Market</label><select id="hMarket"><option value="kuber-matka-day">KUBER MATKA DAY</option><option value="new-madhur">NEW MADHUR</option><option value="milan-day">MILAN DAY</option><option value="kalyan">KALYAN</option><option value="rajdhani-day">RAJDHANI DAY</option><option value="time-bazar">TIME BAZAR</option><option value="kuber-matka-night">KUBER MATKA NIGHT</option><option value="new-madhur-night">NEW MADHUR NIGHT</option><option value="milan-night">MILAN NIGHT</option><option value="kalyan-night">KALYAN NIGHT</option><option value="rajdhani-night">RAJDHANI NIGHT</option><option value="main-bazar">MAIN BAZAR</option><option value="milan-express">MILAN EXPRESS</option><option value="milan-express-night">MILAN EXPRESS NIGHT</option></select></div><div><label>Holiday Date</label><input id="hDate" type="date"></div><div><label>Enabled</label><select id="hEnabled"><option value="1">YES</option><option value="0">NO</option></select></div></div><label>Holiday Message</label><input id="hMessage" value="HOLIDAY"><div class="actions"><button class="btn" id="hSave">SAVE HOLIDAY</button><button class="btn blue" id="hLoad">LOAD HOLIDAY</button><button class="btn ghost" id="hClear">CLEAR HOLIDAY</button></div><div id="hList" class="list"></div></section>
+<section id="latest" class="section card"><h2>✎ Latest Updates</h2><div class="muted">Old admin panel ki tarah website ke Latest Updates cards ko manually edit karo. Title aur message dono control hote hain.</div><div id="latestEditor" class="latestGrid"></div><div class="actions"><button class="btn" id="latestSave">💾 SAVE LATEST UPDATES</button><button class="btn blue" id="latestLoad">🔎 LOAD CURRENT</button><button class="btn ghost" id="latestClear">CLEAR ALL</button></div></section>
+<section id="header" class="section card"><h2>📌 Chart Heading Result</h2><div class="muted">Jodi/Panel chart ke heading ke neeche jo current result number dikh raha hai, usko manually set karo. Result rows se independent.</div><div class="g3"><div><label>Market</label><select id="hhMarket"></select></div><div><label>Chart</label><select id="hhType"><option value="jodi">Jodi Chart</option><option value="panel">Panel Chart</option></select></div><div><label>Header Result</label><input id="hhValue" placeholder="590-45-780"></div></div><div class="actions"><button class="btn" id="hhSave">💾 SAVE HEADING RESULT</button><button class="btn blue" id="hhLoad">🔎 LOAD CURRENT</button><button class="btn red" id="hhClear">CLEAR</button></div></section>
+<section id="live" class="section card"><h2>⚡ Live Update Queue</h2><div class="muted">Quick Publish entries ka local working queue.</div><div class="actions"><button class="btn red" id="liveStart">START LOADING</button><button class="btn" id="liveStop">FINALIZE / STOP</button><button class="btn ghost" id="liveClear">CLEAR QUEUE</button></div><div id="liveList" class="list"><div class="listItem">No active update.</div></div></section>
+<section id="history" class="section card">
+<h2>🗂 Historical Data Editor</h2>
+<div class="muted">Sabhi 12 markets ke pichhle 2 mahine ke results date-wise edit/correct karo. Existing row update hogi; missing row create hogi. Panel + Jodi ko ek saath sync kar sakte ho.</div>
+<div class="g4"><div><label>Market</label><select id="histMarket"><option value="kuber-matka-day">KUBER MATKA DAY</option><option value="new-madhur">NEW MADHUR</option><option value="milan-day">MILAN DAY</option><option value="kalyan">KALYAN</option><option value="rajdhani-day">RAJDHANI DAY</option><option value="time-bazar">TIME BAZAR</option><option value="kuber-matka-night">KUBER MATKA NIGHT</option><option value="new-madhur-night">NEW MADHUR NIGHT</option><option value="milan-night">MILAN NIGHT</option><option value="kalyan-night">KALYAN NIGHT</option><option value="rajdhani-night">RAJDHANI NIGHT</option><option value="main-bazar">MAIN BAZAR</option><option value="milan-express">MILAN EXPRESS</option><option value="milan-express-night">MILAN EXPRESS NIGHT</option></select></div><div><label>Chart</label><select id="histType"><option value="both">Panel + Jodi</option><option value="panel">Panel only</option><option value="jodi">Jodi only</option></select></div><div><label>Date</label><input id="histDate" type="date"></div><div><label>Week Start</label><input id="histStart" type="date"></div></div>
+<div class="g4"><div><label>Week End</label><input id="histEnd" type="date"></div><div style="grid-column:span 2"><label>Week Label</label><input id="histLabel"></div><div><label>Day</label><input id="histDay" readonly></div></div>
+<div class="g3"><div><label>Open Panel</label><input id="histOpen"></div><div><label>Jodi</label><input id="histJodi"></div><div><label>Close Panel</label><input id="histClose"><label class="checkbox"><input id="histClearClose" type="checkbox">Clear saved Close if blank</label></div></div>
+<div class="checkgrid" style="margin-top:8px"><label class="checkbox"><input id="histRedOpen" type="checkbox">Red Open</label><label class="checkbox"><input id="histRedJodi" type="checkbox">Red Jodi</label><label class="checkbox"><input id="histRedClose" type="checkbox">Red Close</label></div>
+<div class="actions"><button class="btn blue" id="histLoad">🔎 LOAD EXISTING</button><button class="btn" id="histSave">💾 SAVE HISTORICAL CHANGE</button><button class="btn ghost" id="histWeek">📅 OPEN THIS WEEK</button><button class="btn orange" id="histClear">CLEAR</button></div>
+<div id="histStatus" class="note" style="margin-top:10px">Select a market + date, then LOAD EXISTING. You can correct a historical value and save it.</div>
+<div style="margin-top:14px"><h3 style="margin:0 0 6px;font-size:14px">Bulk history editor</h3><div class="muted">Selected market ke pichhle 2 mahine ke andar ki date range load karke multiple days ek saath edit karo.</div></div>
+<div class="g3"><div><label>From Date</label><input id="histFrom" type="date"></div><div><label>To Date</label><input id="histTo" type="date"></div><div><label>Mode</label><select id="histBulkType"><option value="both">Panel + Jodi</option><option value="panel">Panel only</option><option value="jodi">Jodi only</option></select></div></div>
+<div class="actions"><button class="btn blue" id="histBulkLoad">📥 LOAD HISTORY</button><button class="btn" id="histBulkSave">💾 SAVE ALL CHANGES</button></div>
+<div id="histBulkWrap" class="weekWrap" style="display:none"></div>
+<div class="note warning" style="margin-top:10px"><b>2-month access:</b> Historical edit/save sirf pichhle 2 mahine se aaj tak. Week Manager mein bhi create, edit aur delete sirf isi recent window ke weeks par allowed hai. Har market alag select karein. <b>Safety:</b> sirf selected market/date/week hi change hoga.</div>
+</section>
+<section id="audit" class="section card">
+<h2>🔍 Market Update Audit</h2>
+<div class="muted">All 12 markets ko ek saath check karo. Ye latest saved Panel/Jodi date aur aaj ki row dono dikhata hai.</div>
+<div class="actions"><button class="btn blue" id="auditRun">RUN 12-MARKET AUDIT</button></div>
+<div id="auditList" class="list"><div class="listItem">Audit run karne ke liye button dabao.</div></div>
+</section>
+<section id="health" class="section card"><h2>🩺 Control Health</h2><div class="muted">Reads the exact six control rows from Supabase. This is a read-only diagnostic; it does not change data.</div><div class="actions"><button class="btn blue" id="healthCheck">CHECK ALL CONTROLS</button></div><div id="healthList" class="list"></div></section>
+<section id="cloud" class="section card"><h2>☁️ Cloud / Read Test</h2><div class="muted">Anon/public read aur admin write ko test karo. Yeh diagnose karne mein help karega ki website side par data visibility hai ya nahi.</div><div class="actions"><button class="btn blue" id="cloudTest">RUN FULL TEST</button><button class="btn ghost" id="cloudControls">TEST CONTROL READ</button><button class="btn ghost" id="cloudJodi">TEST JODI READ</button></div></section>
+</main></div></div>
+<script>
+const SUPABASE_URL='https://suurwjaeamkmnunjnsaa.supabase.co';const SUPABASE_KEY='sb_publishable_SHwqSsPQLr5yEu4_Gk9hgA_hOGqCIYt';const TABLE='site_results';const CONTROL_SLUG='__az_control__';const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const AZ_ENTRY_WEEK_START='2026-10-12';const AZ_ENTRY_WEEK_END='2026-10-18';const AZ_ENTRY_WEEK_CUTOFF='2026-10-14T17:31:22Z';const $=id=>document.getElementById(id);let accessToken='';let accessExp=0;let weekRows=[];let holidayMap={};let liveQueue=[];
+const SMART_MARKET_TIMINGS={
+  'kuber-matka-day':{name:'KUBER MATKA DAY',start:'2:00 PM',end:'4:00 PM'},
+  'new-madhur':{name:'NEW MADHUR',start:'1:30 PM',end:'2:30 PM'},
+  'milan-day':{name:'MILAN DAY',start:'3:10 PM',end:'5:10 PM'},
+  'kalyan':{name:'KALYAN',start:'4:35 PM',end:'6:35 PM'},
+  'rajdhani-day':{name:'RAJDHANI DAY',start:'3:30 PM',end:'5:30 PM'},
+  'time-bazar':{name:'TIME BAZAR',start:'1:20 PM',end:'2:20 PM'},
+  'kuber-matka-night':{name:'KUBER MATKA NIGHT',start:'8:15 PM',end:'10:15 PM'},
+  'new-madhur-night':{name:'NEW MADHUR NIGHT',start:'8:30 PM',end:'10:30 PM'},
+  'milan-night':{name:'MILAN NIGHT',start:'9:10 PM',end:'11:10 PM'},
+  'kalyan-night':{name:'KALYAN NIGHT',start:'9:40 PM',end:'11:40 PM'},
+  'rajdhani-night':{name:'RAJDHANI NIGHT',start:'9:35 PM',end:'11:45 PM'},
+  'main-bazar':{name:'MAIN BAZAR',start:'10:00 PM',end:'12:10 AM'}
+};
+function renderSmartTimings(values){const box=$('smartTimings');if(!box)return;const src=values&&typeof values==='object'?values:{};let h='';Object.entries(SMART_MARKET_TIMINGS).forEach(([slug,d])=>{const v=src[slug]||{};h+='<div class="smartTimingRow"><div><b>'+d.name+'</b><span class="tiny">'+slug+'</span></div><input data-stime="'+slug+'" value="'+String(v.start||d.start).replace(/"/g,'&quot;')+'" aria-label="'+d.name+' start"><span>→</span><input data-etime="'+slug+'" value="'+String(v.end||d.end).replace(/"/g,'&quot;')+'" aria-label="'+d.name+' end"></div>';});box.innerHTML=h;}
+function collectSmartTimings(){const out={};Object.entries(SMART_MARKET_TIMINGS).forEach(([slug,d])=>{out[slug]={name:d.name,start:($('[data-stime="'+slug+'"]')?.value||d.start).trim(),end:($('[data-etime="'+slug+'"]')?.value||d.end).trim()};});return out;}
+function applySmartForm(p){p=p||{};$('smartEnabled').value=p.smartMarketEnabled===false?'0':'1';$('smartPre').value=Number.isFinite(Number(p.smartPreMinutes))?Number(p.smartPreMinutes):10;$('smartPost').value=Number.isFinite(Number(p.smartPostMinutes))?Number(p.smartPostMinutes):10;renderSmartTimings(p.marketTimings||{});}
+function buildLoadingPayload(forceEnabled=null){const enabled=forceEnabled===null?$('lEnabled').value==='1':!!forceEnabled;const fullPageManual=$('lFullPage')?.checked===true;return {enabled,message:$('lMessage').value.trim()||'RESULT UPDATING — PLEASE WAIT...',autoHideSeconds:Math.max(0,Math.min(300,Number($('lAuto').value)||0)),fullPageManual,fullPageEnabled:fullPageManual,smartMarketEnabled:$('smartEnabled')?.value!=='0',smartPreMinutes:Math.max(0,Math.min(60,Number($('smartPre')?.value)||10)),smartPostMinutes:Math.max(0,Math.min(60,Number($('smartPost')?.value)||10)),marketTimings:collectSmartTimings()};}
+async function loadSmartSettingsIntoForm(){const r=await readControl('LOADING');let p={};if(r){try{p=JSON.parse(r.result_text||'{}')||{}}catch(e){p={}}}applySmartForm(p);return !!r;}
+function localISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function historyWindowStart(){const d=new Date();d.setHours(12,0,0,0);d.setMonth(d.getMonth()-2);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function historyWindowStartWeek(){return monday(historyWindowStart())}
+function assertHistoryDate(date,labelText='Date'){const from=historyWindowStart(),to=localISO();if(!date||date<from||date>to)throw Error(labelText+' must be between '+from+' and '+to+' (last 2 months only).')}
+function assertHistoryWeek(start,end,labelText='Week'){const from=historyWindowStartWeek(),to=monday(localISO()),maxStart=wdate(to,7);if(!start||start<from||start>maxStart)throw Error(labelText+' must be within the last 2 months and may be at most one week ahead ('+from+' to '+sunday(maxStart)+').');if(monday(start)!==start)throw Error(labelText+' start must be Monday.');const actualEnd=end||sunday(start);if(actualEnd!==sunday(start))throw Error(labelText+' end must be the Sunday of the selected week ('+sunday(start)+').')}
+function monday(v){if(!v)return '';const d=new Date(v+'T12:00:00'),n=d.getDay()||7;d.setDate(d.getDate()-n+1);return d.toISOString().slice(0,10)}function sunday(v){if(!v)return '';const d=new Date(monday(v)+'T12:00:00');d.setDate(d.getDate()+6);return d.toISOString().slice(0,10)}function dayShort(v){const d=new Date(v+'T12:00:00'),n=d.getDay();return DAYS[n===0?6:n-1]}function label(a,b){if(!a||!b)return '';const f=x=>{const p=x.split('-');return p[2]+'/'+p[1]+'/'+p[0]};return f(a)+' to '+f(b)}function mname(s){return Array.from(document.querySelectorAll('#qMarket option')).find(o=>o.value===s)?.textContent||s}function status(s,ok=null){$('status').textContent=s;$('status').className='status'+(ok===true?' ok':ok===false?' err':'')}
+function headers(token=''){const h={apikey:SUPABASE_KEY,Accept:'application/json','Content-Type':'application/json','Cache-Control':'no-store'};if(token)h.Authorization='Bearer '+token;return h}async function api(path,opt={}){const h=Object.assign(headers(''),opt.headers||{});h.apikey=SUPABASE_KEY;const r=await fetch(SUPABASE_URL+path,Object.assign({},opt,{headers:h,cache:'no-store'}));const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch{d=t}if(!r.ok){let msg='HTTP '+r.status;if(d&&typeof d==='object')msg=d.message||d.error||d.hint||JSON.stringify(d);else if(d)msg=String(d);throw Error(msg)}return d}async function ensureToken(){if(accessToken&&accessExp>Date.now()+30000)return accessToken;const email=prompt('Enter the email address of your NEW Supabase Authentication user:');if(email===null)throw Error('Login cancelled.');if(!email.trim())throw Error('Email required.');const p=prompt('Supabase password for '+email.trim()+':');if(p===null)throw Error('Login cancelled.');if(!p)throw Error('Password required.');const d=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:email.trim(),password:String(p)})});if(!d.access_token)throw Error('No access token returned.');accessToken=d.access_token;accessExp=Date.now()+Math.max(60000,(Number(d.expires_in)||3600)*1000-30000);$('authPill').textContent='ADMIN SESSION: READY';$('authPill').style.background='#1e9c62';return accessToken}
+async function exact(slug,type,date){const q='/rest/v1/'+TABLE+'?select=*&chart_type=eq.'+encodeURIComponent(type)+'&result_date=eq.'+encodeURIComponent(date)+'&order=updated_at.desc&limit=5';const r=await api(q+'&market_slug=eq.'+encodeURIComponent(slug));if(Array.isArray(r)&&r.length)return r.find(x=>String(x.market_slug||'')===slug)||r[0];const byName=await api(q+'&market_name=eq.'+encodeURIComponent(mname(slug)));return (Array.isArray(byName)?byName:[]).find(x=>!x.market_slug||String(x.market_slug)===slug)||byName[0]||null}
+function isEmptyResultValue(v){const s=String(v??'').trim();return !s||/^__BLANK__$/i.test(s)||/^\*+$/.test(s)||/^[-—–]+$/.test(s)||/^(?:UPDATING(?:…|\.\.\.)?|WAITING|LOADING|NULL|UNDEFINED|N\/A)$/i.test(s)}
+function hasRealResultValue(v){return !isEmptyResultValue(v)}
+function dbInput(v){const s=String(v??'');return /^__BLANK__$/i.test(s.trim())?'':s}
+function isBlankMarker(v){return /^__BLANK__$/i.test(String(v??'').trim())}
+function safeMergeResultRow(row,old){
+  const clearEmptyFields=new Set(Array.isArray(row._clearEmptyFields)?row._clearEmptyFields:[]);
+  const forceTargetWeek=row._az_force_target_week===true;
+  const payload=Object.assign({published:true},row);
+  delete payload._clearEmptyFields;
+  delete payload._az_force_target_week;
+  if(forceTargetWeek && ['panel','jodi'].includes(String(row.chart_type||''))){
+    // This week is being re-entered from a clean editor. Blank inputs intentionally
+    // replace its previous partial values; other weeks retain the normal safe-merge behavior.
+    const fields=row.chart_type==='panel'?['open_panel','jodi','close_panel']:['jodi'];
+    const redMap={open_panel:'red_open',jodi:'red_jodi',close_panel:'red_close'};
+    for(const field of fields){
+      payload[field]=hasRealResultValue(row[field])?row[field]:null;
+      payload[redMap[field]]=hasRealResultValue(row[field])?!!row[redMap[field]]:false;
+    }
+    if(row.chart_type==='jodi'){
+      payload.open_panel=null;payload.close_panel=null;
+      payload.red_open=false;payload.red_close=false;
+    }
+    const merged=['open_panel','jodi','close_panel'].map(k=>payload[k]).filter(hasRealResultValue).map(v=>String(v).trim());
+    payload.result_text=merged.length?merged.join('-'):null;
+    return payload;
+  }
+  if(!old||!['panel','jodi'].includes(String(row.chart_type||''))){
+    if(clearEmptyFields.has('close_panel')&&isEmptyResultValue(row.close_panel)){payload.close_panel='__BLANK__';payload.red_close=false;}
+    return payload;
+  }
+  ['market_name','week_label','week_start','week_end','day_name'].forEach(k=>{
+    if((payload[k]===null||payload[k]===undefined||String(payload[k]).trim()==='') && old[k]!==null && old[k]!==undefined)payload[k]=old[k];
+  });
+  const fields=row.chart_type==='panel'?['open_panel','jodi','close_panel']:['jodi'];
+  const redMap={open_panel:'red_open',jodi:'red_jodi',close_panel:'red_close'};
+  for(const field of fields){
+    const incoming=row[field];
+    if(isEmptyResultValue(incoming)&&clearEmptyFields.has(field)){payload[field]='__BLANK__';payload[redMap[field]]=false;}
+    else if(isEmptyResultValue(incoming)&&hasRealResultValue(old[field])){
+      payload[field]=old[field];
+      payload[redMap[field]]=!!old[redMap[field]];
+    }else{
+      payload[field]=incoming===undefined?null:incoming;
+      payload[redMap[field]]=!!row[redMap[field]];
+    }
+  }
+  const allFields=['open_panel','jodi','close_panel'];
+  const merged=allFields.map(k=>payload[k]).filter(hasRealResultValue).map(v=>String(v).trim());
+  if(merged.length)payload.result_text=merged.join('-');
+  else if(hasRealResultValue(old.result_text))payload.result_text=old.result_text;
+  else if(isEmptyResultValue(row.result_text))payload.result_text=row.result_text??null;
+  return payload;
+}
+async function saveRow(row){
+  if(String(row.week_start||'').slice(0,10)===AZ_ENTRY_WEEK_START&&String(row.week_end||'').slice(0,10)===AZ_ENTRY_WEEK_END&&['panel','jodi'].includes(String(row.chart_type||''))){row._az_force_target_week=true;row.updated_at=new Date().toISOString();}
+  // Main Bazar's live Panel chart ends on Friday (12-16 Oct), so refresh the
+  // timestamp on its writes without activating full-week blank-field clearing.
+  if(String(row.market_slug||'')==='main-bazar'&&String(row.week_start||'').slice(0,10)===AZ_ENTRY_WEEK_START&&String(row.week_end||'').slice(0,10)==='2026-10-16'&&['panel','jodi'].includes(String(row.chart_type||''))){row.updated_at=new Date().toISOString();}
+  const t=await ensureToken();
+  let old=null;
+  if(['panel','jodi'].includes(String(row.chart_type||''))&&row.market_slug&&row.result_date){
+    // Do not turn a failed read into "no row"; abort instead of risking a blank overwrite.
+    try{old=await exact(row.market_slug,row.chart_type,row.result_date)}
+    catch(readError){throw Error('SAVE CANCELLED TO PROTECT DATA: Existing row could not be checked. Check connection and retry. '+(readError?.message||''))}
+  }
+  let payload=safeMergeResultRow(row,old);
+  if(old?.id){
+    // Existing row: update that exact record, not an upsert that may replace missing fields.
+    return await api('/rest/v1/'+TABLE+'?id=eq.'+encodeURIComponent(old.id),{method:'PATCH',headers:{Authorization:'Bearer '+t,Prefer:'return=representation'},body:JSON.stringify(payload)});
+  }
+  try{
+    // New row only. If another save creates it simultaneously, handle the conflict safely below.
+    return await api('/rest/v1/'+TABLE,{method:'POST',headers:{Authorization:'Bearer '+t,Prefer:'return=representation'},body:JSON.stringify(payload)});
+  }catch(insertError){
+    const found=await exact(row.market_slug,row.chart_type,row.result_date).catch(()=>null);
+    if(found?.id){
+      payload=safeMergeResultRow(row,found);
+      return await api('/rest/v1/'+TABLE+'?id=eq.'+encodeURIComponent(found.id),{method:'PATCH',headers:{Authorization:'Bearer '+t,Prefer:'return=representation'},body:JSON.stringify(payload)});
+    }
+    throw insertError;
+  }
+}
+async function patchExact(slug,type,date,body){const t=await ensureToken();const old=await exact(slug,type,date);if(!old)throw Error('NO ROW FOUND — create the row first.');return await api('/rest/v1/'+TABLE+'?id=eq.'+encodeURIComponent(old.id),{method:'PATCH',headers:{Authorization:'Bearer '+t,Prefer:'return=representation'},body:JSON.stringify(body)})}
+function makeRow(slug,type,date,start,end,lab,o,j,c,ro=false,rj=false,rc=false){return {market_slug:slug,market_name:mname(slug),chart_type:type,week_label:lab||label(start,end),week_start:start,week_end:end,day_name:dayShort(date),result_date:date,open_panel:o||null,jodi:j||null,close_panel:c||null,result_text:[o,j,c].filter(Boolean).join('-'),red_open:!!ro,red_jodi:!!rj,red_close:!!rc,published:true}}
+function withClearClose(row,clear){if(clear&&row.chart_type==='panel')row._clearEmptyFields=['close_panel'];return row;}
+
+// Targeted import from the supplied Madhuri Night PDF, mapped to Kuber Matka Night as requested.
+$('importKuberPdfWeek').onclick=async()=>{
+  const slug='kuber-matka-night', start='2026-10-05', end='2026-10-11', lab='05/10/2026 to 11/10/2026';
+  const source=[
+    {date:'2026-10-05',day:'Mon',open:'170',jodi:'80',close:'190'},
+    {date:'2026-10-06',day:'Tue',open:'477',jodi:'89',close:'388'},
+    {date:'2026-10-07',day:'Wed',open:'123',jodi:'67',close:'566'},
+    {date:'2026-10-08',day:'Thu',open:'900',jodi:'96',close:'466'},
+    {date:'2026-10-09',day:'Fri',open:'699',jodi:'41',close:'588'},
+    {date:'2026-10-10',day:'Sat',open:'356',jodi:'47',close:'700'},
+    {date:'2026-10-11',day:'Sun',open:'',jodi:'',close:''}
+  ];
+  const yes=confirm('IMPORT PDF DATA?\n\nThis replaces saved Kuber Matka Night results for 05–10 Oct 2026 with the supplied PDF values and clears the 11 Oct Sunday cell to match the PDF. It does not change any other market or date. Continue?');
+  if(!yes)return;
+  const btn=$('importKuberPdfWeek'); btn.disabled=true; const oldText=btn.textContent; btn.textContent='IMPORTING & VERIFYING…';
+  try{
+    await ensureToken();
+    for(const d of source){
+      let p=makeRow(slug,'panel',d.date,start,end,lab,d.open,d.jodi,d.close);
+      let j=makeRow(slug,'jodi',d.date,start,end,lab,'',d.jodi,'');
+      if(!d.open){p._clearEmptyFields=['open_panel','jodi','close_panel'];j._clearEmptyFields=['jodi'];}
+      await saveRow(p);
+      await saveRow(j);
+      if(!d.open){
+        // Explicitly clear stale result_text for this source-blank Sunday after safeMergeResultRow.
+        const pr=await exact(slug,'panel',d.date), jr=await exact(slug,'jodi',d.date), token=await ensureToken();
+        if(pr?.id)await api('/rest/v1/'+TABLE+'?id=eq.'+encodeURIComponent(pr.id),{method:'PATCH',headers:{Authorization:'Bearer '+token,Prefer:'return=representation'},body:JSON.stringify({open_panel:null,jodi:null,close_panel:null,result_text:null,red_open:false,red_jodi:false,red_close:false,published:true})});
+        if(jr?.id)await api('/rest/v1/'+TABLE+'?id=eq.'+encodeURIComponent(jr.id),{method:'PATCH',headers:{Authorization:'Bearer '+token,Prefer:'return=representation'},body:JSON.stringify({jodi:null,result_text:null,red_jodi:false,published:true})});
+      }
+    }
+    for(const d of source){
+      const [p,j]=await Promise.all([exact(slug,'panel',d.date),exact(slug,'jodi',d.date)]);
+      if(!p||!j)throw Error('Read-back row missing for '+d.date);
+      if(d.open){
+        if(String(p.open_panel||'')!==d.open||String(p.jodi||'')!==d.jodi||String(p.close_panel||'')!==d.close||String(j.jodi||'')!==d.jodi)throw Error('Saved values failed verification for '+d.date);
+      }else if([p.open_panel,p.jodi,p.close_panel,j.jodi,p.result_text,j.result_text].some(v=>String(v??'').trim()!==''))throw Error('Sunday blank-state verification failed.');
+    }
+    status('✅ PDF WEEK SAVED & VERIFIED\n\nKUBER MATKA NIGHT\n05/10/2026 to 11/10/2026\nPanel + Jodi: 14 rows checked. Other dates/markets unchanged by this import.',true);
+  }catch(e){status('❌ PDF WEEK IMPORT FAILED\n\n'+(e?.message||e)+'\n\nDo not repeat immediately; check the database rows first.',false)}
+  finally{btn.disabled=false;btn.textContent=oldText;}
+};
+
+function showSec(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.sec===id));scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>showSec(b.dataset.sec));
+function initDates(){const d=localISO();['qDate','rDate','xDate','hDate','bDate'].forEach(id=>$(id).value=d);['qStart','rStart'].forEach(id=>$(id).value=monday(d));['qEnd','rEnd'].forEach(id=>$(id).value=sunday(d));['qLabel','rLabel'].forEach(id=>$(id).value=label(monday(d),sunday(d)));$('rDay').value=dayShort(d);$('wStart').value=monday(d);$('wEnd').value=sunday(d);$('wLabel').value=label(monday(d),sunday(d))}initDates();
+(function initRecentHistoryAccess(){
+ const from=historyWindowStart(),to=localISO(),fromWeek=historyWindowStartWeek(),toWeek=monday(to);
+ ['histDate','histFrom','histTo'].forEach(id=>{const el=$(id);if(el){el.min=from;el.max=to;}});
+ if($('wStart')){$('wStart').min=fromWeek;$('wStart').max=wdate(toWeek,7);}if($('wEnd')){$('wEnd').min=fromWeek;$('wEnd').max=sunday(wdate(toWeek,7));}
+ $('histDate').value=to;$('histFrom').value=from;$('histTo').value=to;
+ $('wStart').value=toWeek;$('wEnd').value=sunday(toWeek);$('wLabel').value=label(toWeek,sunday(toWeek));
+})();
+$('qDate').onchange=()=>{const d=$('qDate').value;$('qStart').value=monday(d);$('qEnd').value=sunday(d);$('qLabel').value=label($('qStart').value,$('qEnd').value)};$('rDate').onchange=()=>{const d=$('rDate').value;$('rDay').value=dayShort(d);$('rStart').value=monday(d);$('rEnd').value=sunday(d);$('rLabel').value=label($('rStart').value,$('rEnd').value)};$('wStart').onchange=()=>{$('wEnd').value=sunday($('wStart').value);$('wLabel').value=label($('wStart').value,$('wEnd').value)};
+function qData(prefix){const date=$(prefix+'Date').value,start=$(prefix+'Start').value||monday(date),end=$(prefix+'End').value||sunday(date);return {slug:$(prefix+'Market').value,date,start,end,lab:$(prefix+'Label').value||label(start,end),open:$(prefix+'Open').value.trim(),jodi:$(prefix+'Jodi').value.trim(),close:$(prefix+'Close').value.trim()}}
+async function publishBoth(p,ro=false,rj=false,rc=false,clearClose=false){await saveRow(withClearClose(makeRow(p.slug,'panel',p.date,p.start,p.end,p.lab,p.open,p.jodi,p.close,ro,rj,rc),clearClose));await saveRow(makeRow(p.slug,'jodi',p.date,p.start,p.end,p.lab,'',p.jodi,'',false,rj,false))}
+async function readControlMap(kind){const r=await readControl(kind);if(!r)return {};try{return JSON.parse(r.result_text||'{}')||{}}catch{return {}}}
+async function saveAutoHeader(slug,result){let map=await readControlMap('CHART_HEADER');map[slug+'|panel']=result;map[slug+'|jodi']=result;await saveControl('CHART_HEADER',JSON.stringify(map))}
+function cleanLatestItems(items){
+  const seen=new Set(),out=[];
+  for(const raw of Array.isArray(items)?items:[]){
+    let title=String(raw?.title||'').trim(),text=String(raw?.text||'').trim();
+    if(!title&&!text)continue;
+    const m=title.match(/^(.*?)(?:\s+RESULT)?$/i); title=m?m[1].trim():title;
+    const prefix=new RegExp('^'+title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*(?:—|-)\\s*','i');
+    if(prefix.test(text))text=text.replace(prefix,'').trim();
+    const k=(title+'|'+text).toLowerCase();if(seen.has(k))continue;seen.add(k);
+    out.push(Object.assign({},raw,{title,text}));
+  }
+  return out.slice(0,12);
+}
+async function saveAutoLatest(slug,result,titleOverride,textOverride){
+  let arr=[];const r=await readControl('LATEST_UPDATES');if(r){try{arr=JSON.parse(r.result_text||'[]')}catch{arr=[]}}if(!Array.isArray(arr))arr=[];
+  arr=cleanLatestItems(arr).filter(x=>!(x?.auto==='market'&&x?.market_slug===slug));
+  const title=titleOverride||mname(slug),text=textOverride||result;
+  arr=[{title,text,auto:'market',market_slug:slug,updated_at:new Date().toISOString()},...arr.filter(x=>String(x?.title||'').trim().toLowerCase()!==title.trim().toLowerCase())].slice(0,12);
+  await saveControl('LATEST_UPDATES',JSON.stringify(arr));
+}
+async function saveAutoDaysJodi(slug,jodi){
+  const val=String(jodi||'').trim();
+  if(!val)return;
+  const market=mname(slug);
+  const r=await readControl('UPDATES');
+  let current=String(r?.result_text||'').trim();
+  const token=market+' JODI - '+val;
+  const escaped=market.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp('(?:^|\\s*\\|\\s*)'+escaped+'\\s+JODI\\s*-\\s*[^|]+','i');
+  if(re.test(current)) current=current.replace(re,token).replace(/^\s*\|\s*|\s*\|\s*$/g,'').trim();
+  else current=current?token+' | '+current:token;
+  await saveControl('UPDATES',current);
+}
+async function oneClickPublish(p,opts={}){const autoHeader=opts.autoHeader!==false,autoLatest=opts.autoLatest!==false,autoLoading=!!opts.autoLoading;let loadingStarted=false;try{if(autoLoading){await saveControl('LOADING',JSON.stringify({enabled:true,message:'RESULT UPDATING — PLEASE WAIT...',autoHideSeconds:0}));loadingStarted=true}await ensureWeek(p.slug,'panel',p.start,p.end,p.lab);await ensureWeek(p.slug,'jodi',p.start,p.end,p.lab);await publishBoth(p,!!opts.redOpen,!!opts.redJodi,!!opts.redClose,!!opts.clearClose);const panel=await exact(p.slug,'panel',p.date);const full=[panel?.open_panel,panel?.jodi,panel?.close_panel].filter(hasRealResultValue).map(v=>String(v).trim()).join('-')||[p.open,p.jodi,p.close].filter(Boolean).join('-');if(opts.autoDaysJodi&&p.jodi)await saveAutoDaysJodi(p.slug,p.jodi);if(autoHeader&&full)await saveAutoHeader(p.slug,full);if(autoLatest&&full)await saveAutoLatest(p.slug,full,opts.latestTitle||'',opts.latestText||'');const jodi=await exact(p.slug,'jodi',p.date);if(!panel||!jodi)throw Error('Verification failed: Panel/Jodi row missing after save.');return full}finally{if(loadingStarted)await saveControl('LOADING',JSON.stringify({enabled:false,message:'RESULT UPDATING — PLEASE WAIT...',autoHideSeconds:0})).catch(()=>{})}}
+async function runQuickPublish(){const p=qData('q');if(!p.date||(!p.open&&!p.jodi&&!p.close))throw Error('Date aur result required.');status('Publishing Card + Panel + Jodi + Days Update + Heading + Latest...');const full=await oneClickPublish(p,{autoHeader:$('qAutoHeader').checked,autoLatest:$('qAutoLatest').checked,autoDaysJodi:$('qAutoDaysJodi').checked,autoLoading:$('qAutoLoading').checked,redOpen:$('qRedOpen').checked,redJodi:$('qRedJodi').checked,redClose:$('qRedClose').checked,clearClose:$('qClearClose').checked,latestTitle:$('qLatestTitle').value.trim(),latestText:$('qLatestText').value.trim()});liveQueue.unshift({market:p.slug,date:p.date,value:full,status:'FINAL'});renderLive();status('✅ ONE-CLICK PUBLISH VERIFIED\n\n'+mname(p.slug)+'\n'+p.date+'\nCard + Panel + Jodi + Days Update + selected controls updated.',true);return {p,full}}
+$('qSave').onclick=async()=>{try{await runQuickPublish()}catch(e){status('❌ ONE-CLICK PUBLISH FAILED\n\n'+e.message,false)}};
+$('qPublishNext').onclick=async()=>{try{await runQuickPublish();const sel=$('qMarket'),i=sel.selectedIndex;sel.selectedIndex=(i+1)%sel.options.length;['qOpen','qJodi','qClose','qLatestTitle','qLatestText'].forEach(id=>$(id).value='');$('qClearClose').checked=false;status('➡️ Publish successful — Next market selected: '+sel.options[sel.selectedIndex].textContent,true)}catch(e){status('❌ PUBLISH & NEXT STOPPED\n\n'+e.message,false)}};
+$('qRead').onclick=async()=>{try{const p=qData('q'),r=await exact(p.slug,'panel',p.date);if(!r)throw Error('No Panel row found.');$('qOpen').value=r.open_panel||'';$('qJodi').value=r.jodi||'';$('qClose').value=dbInput(r.close_panel);$('qStart').value=r.week_start||p.start;$('qEnd').value=r.week_end||p.end;$('qLabel').value=r.week_label||p.lab;$('qRedOpen').checked=!!r.red_open;$('qRedJodi').checked=!!r.red_jodi;$('qRedClose').checked=!!r.red_close;$('qClearClose').checked=isBlankMarker(r.close_panel);status('✅ CURRENT RESULT LOADED',true)}catch(e){status('❌ READ FAILED\n\n'+e.message,false)}};
+$('qLoading').onclick=async()=>{try{await saveControl('LOADING',JSON.stringify({enabled:true,message:'RESULT UPDATING — PLEASE WAIT...',autoHideSeconds:10}));status('✅ WEBSITE LOADING STARTED',true)}catch(e){status('❌ LOADING START FAILED\n\n'+e.message,false)}};
+function renderBatch(){const box=$('batchList');const opts=[...$('qMarket').options];box.innerHTML=opts.map((o,i)=>'<div class="batchRow"><label class="checkbox"><input type="checkbox" data-bcheck="'+i+'"> '+o.textContent+'</label><input data-bslug="'+o.value+'" placeholder="Open-Jodi-Close (e.g. 123-45-678)"><label class="checkbox"><input type="checkbox" data-bclearclose="'+i+'">Clear saved Close if blank</label><label class="checkbox"><input type="checkbox" data-brj="'+i+'"> Red Jodi</label></div>').join('')}
+function batchSplit(v){const a=String(v||'').trim().split('-').map(x=>x.trim());if(a.length===3)return {open:a[0],jodi:a[1],close:a[2]};if(a.length===1&&a[0])return {open:'',jodi:a[0],close:''};return {open:'',jodi:'',close:''}}
+$('batchFill').onclick=async()=>{try{const d=$('bDate').value;if(!d)throw Error('Batch date required.');for(const inp of document.querySelectorAll('[data-bslug]')){const r=await exact(inp.dataset.bslug,'panel',d);if(r)inp.value=[r.open_panel,r.jodi,r.close_panel].filter(Boolean).join('-')}status('✅ CURRENT RESULTS LOADED INTO BATCH',true)}catch(e){status('❌ BATCH LOAD FAILED\n\n'+e.message,false)}};
+$('batchClear').onclick=()=>{document.querySelectorAll('[data-bcheck]').forEach(x=>x.checked=false);document.querySelectorAll('[data-bslug]').forEach(x=>x.value='');document.querySelectorAll('[data-brj]').forEach(x=>x.checked=false);document.querySelectorAll('[data-bclearclose]').forEach(x=>x.checked=false);$('batchStatus').textContent='Batch cleared.'};
+$('batchPublish').onclick=async()=>{try{const d=$('bDate').value;if(!d)throw Error('Batch date required.');const start=monday(d),end=sunday(d),lab=label(start,end),rows=[...document.querySelectorAll('.batchRow')],selected=rows.filter(r=>r.querySelector('[data-bcheck]')?.checked);if(!selected.length)throw Error('At least one market select karo.');let done=0;for(const row of selected){const slug=row.querySelector('[data-bslug]').dataset.bslug,v=batchSplit(row.querySelector('[data-bslug]').value);if(!v.open&&!v.jodi&&!v.close)throw Error(mname(slug)+' ka result empty hai.');await oneClickPublish({slug,date:d,start,end,lab,open:v.open,jodi:v.jodi,close:v.close},{autoHeader:$('bAutoHeader').value==='1',autoLatest:$('bAutoLatest').value==='1',autoDaysJodi:true,redJodi:row.querySelector('[data-brj]')?.checked,clearClose:row.querySelector('[data-bclearclose]')?.checked});done++}$('batchStatus').textContent='✅ '+done+'/'+selected.length+' markets published and verified.';status('✅ BATCH PUBLISH COMPLETE — '+done+' markets',true)}catch(e){$('batchStatus').textContent='❌ '+e.message;status('❌ BATCH PUBLISH FAILED\n\n'+e.message,false)}};renderBatch();
+$('rSave').onclick=async()=>{try{const p=qData('r'),t=$('rType').value;if(t==='both'||t==='panel')await saveRow(withClearClose(makeRow(p.slug,'panel',p.date,p.start,p.end,p.lab,p.open,p.jodi,p.close),$('rClearClose').checked));if(t==='both'||t==='jodi')await saveRow(makeRow(p.slug,'jodi',p.date,p.start,p.end,p.lab,'',p.jodi,''));status('✅ ROW SAVE VERIFIED\n\n'+mname(p.slug)+'\n'+p.date,true)}catch(e){status('❌ RESULT SAVE FAILED\n\n'+e.message,false)}};$('rRead').onclick=async()=>{try{const p=qData('r'),t=$('rType').value==='jodi'?'jodi':'panel',r=await exact(p.slug,t,p.date);if(!r)throw Error('No row found.');$('rOpen').value=r.open_panel||'';$('rJodi').value=r.jodi||'';$('rClose').value=dbInput(r.close_panel);$('rClearClose').checked=isBlankMarker(r.close_panel);$('rStart').value=r.week_start||p.start;$('rEnd').value=r.week_end||p.end;$('rLabel').value=r.week_label||p.lab;$('rDay').value=r.day_name||dayShort(p.date);status('✅ ROW LOADED',true)}catch(e){status('❌ RESULT READ FAILED\n\n'+e.message,false)}};
+function wtypes(){const m=$('wMode').value;return m==='both'?['panel','jodi']:[m]}function wdate(s,i){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+i);return d.toISOString().slice(0,10)}async function ensureWeek(slug,type,start,end,lab){
+  assertHistoryWeek(start,end,'Week');
+  const correctEnd=sunday(start),correctLabel=lab||label(start,correctEnd);
+  let created=0,existing=0,repaired=0;
+  for(let i=0;i<7;i++){
+    const date=wdate(start,i),old=await exact(slug,type,date);
+    if(old){
+      existing++;
+      // The target entry week may contain stale partial values. Do not PATCH existing
+      // rows just to repair labels: that would change updated_at and make stale values resurface.
+      if(start===AZ_ENTRY_WEEK_START&&correctEnd===AZ_ENTRY_WEEK_END)continue;
+      // A date can already exist while its week metadata is stale. Repair only metadata;
+      // never patch result values here, so existing history is preserved.
+      const meta={market_slug:slug,market_name:mname(slug),week_start:start,week_end:correctEnd,week_label:correctLabel,day_name:dayShort(date)};
+      const differs=Object.keys(meta).some(k=>{const a=String(old[k]??'');const b=String(meta[k]??'');return (k==='week_start'||k==='week_end')?a.slice(0,10)!==b.slice(0,10):a!==b;});
+      if(differs){
+        const token=await ensureToken();
+        await api('/rest/v1/'+TABLE+'?id=eq.'+encodeURIComponent(old.id),{method:'PATCH',headers:{Authorization:'Bearer '+token,Prefer:'return=representation'},body:JSON.stringify(meta)});
+        const check=await exact(slug,type,date);
+        if(!check||String(check.week_start||'').slice(0,10)!==start||String(check.week_end||'').slice(0,10)!==correctEnd)throw Error('Week metadata verification failed for '+date+'. Existing result values were not changed by the metadata patch.');
+        repaired++;
+      }
+      continue;
+    }
+    await saveRow(makeRow(slug,type,date,start,correctEnd,correctLabel,'','',''));
+    const check=await exact(slug,type,date);
+    if(!check)throw Error('New '+type.toUpperCase()+' row could not be verified for '+date+'. Check the admin write policy/permissions.');
+    created++;
+  }
+  return {created,existing,repaired};
+}
+async function loadWeekRows(slug,start){
+  const end=sunday(start),out=[...Array(7)].map((_,i)=>({date:wdate(start,i),day:DAYS[i],panel:null,jodi:null}));
+  // Load by exact dates rather than week_start only: this also finds older rows whose
+  // week_start metadata was blank or stale before the week was repaired.
+  for(const type of ['panel','jodi']){
+    const arr=await api('/rest/v1/'+TABLE+'?select=*&market_slug=eq.'+encodeURIComponent(slug)+'&chart_type=eq.'+type+'&result_date=gte.'+encodeURIComponent(start)+'&result_date=lte.'+encodeURIComponent(end)+'&order=result_date.asc&limit=20');
+    for(const raw of arr){const r={...raw};const rowDate=String(r.result_date||'').slice(0,10);const upd=Date.parse(String(r.updated_at||''));if(start===AZ_ENTRY_WEEK_START&&rowDate>=AZ_ENTRY_WEEK_START&&rowDate<=AZ_ENTRY_WEEK_END&&(!Number.isFinite(upd)||upd<=Date.parse(AZ_ENTRY_WEEK_CUTOFF))){r.open_panel=null;r.jodi=null;r.close_panel=null;r.result_text=null;r.red_open=false;r.red_jodi=false;r.red_close=false;}const i=out.findIndex(x=>x.date===rowDate);if(i>=0)out[i][type]=r;}
+  }
+  return out;
+}
+function renderWeekEditor(rows){weekRows=rows;let h='<table class="weekTable"><thead><tr><th>Date</th><th>Day</th><th>Open</th><th>Jodi</th><th>Close</th><th>Red Open</th><th>Red Jodi</th><th>Red Close</th><th>Clear Close</th></tr></thead><tbody>';rows.forEach((r,i)=>{const p=r.panel||{},j=r.jodi||{};h+='<tr data-i="'+i+'"><td class="rowday">'+r.date+'</td><td class="rowday">'+r.day+'</td><td><input data-f="o" type="text" value="'+String(p.open_panel||'').replace(/"/g,'&quot;')+'"></td><td><input data-f="j" type="text" value="'+String(p.jodi||j.jodi||'').replace(/"/g,'&quot;')+'"></td><td><input data-f="c" type="text" value="'+String(dbInput(p.close_panel)).replace(/"/g,'&quot;')+'"></td><td><input data-f="ro" type="checkbox" '+(p.red_open?'checked':'')+'></td><td><input data-f="rj" type="checkbox" '+(p.red_jodi||j.red_jodi?'checked':'')+'></td><td><input data-f="rc" type="checkbox" '+(p.red_close?'checked':'')+'></td><td><input data-f="cc" type="checkbox" aria-label="Clear saved Close if blank" '+(isBlankMarker(p.close_panel)?'checked':'')+'></td></tr>'});h+='</tbody></table><div class="actions"><button class="btn" id="saveWeekRows">💾 SAVE 7-DAY WEEK</button></div>';$('weekEditor').innerHTML=h;$('weekEditor').style.display='block';$('saveWeekRows').onclick=saveWeekRows}
+async function loadWeek(){const slug=$('wMarket').value,start=$('wStart').value;assertHistoryWeek(start,$('wEnd').value,'Week');if(!slug||!start)throw Error('Market and week start required.');$('wEnd').value=sunday(start);$('wLabel').value=$('wLabel').value||label(start,$('wEnd').value);status('Loading week...');renderWeekEditor(await loadWeekRows(slug,start));status('✅ WEEK LOADED — 7 DAYS READY',true)}$('wLoad').onclick=()=>loadWeek().catch(e=>status('❌ LOAD WEEK FAILED\n\n'+e.message,false));
+async function saveWeekRows(){try{const slug=$('wMarket').value,start=$('wStart').value,end=$('wEnd').value,lab=$('wLabel').value||label(start,end),mode=$('wMode').value;assertHistoryWeek(start,end,'Week');const trs=[...$('weekEditor').querySelectorAll('tbody tr')];for(const tr of trs){const r=weekRows[Number(tr.dataset.i)],v=f=>tr.querySelector('[data-f="'+f+'"]');const o=v('o').value.trim(),j=v('j').value.trim(),c=v('c').value.trim(),ro=v('ro').checked,rj=v('rj').checked,rc=v('rc').checked;if(mode==='both'||mode==='panel')await saveRow(withClearClose(makeRow(slug,'panel',r.date,start,end,lab,o,j,c,ro,rj,rc),v('cc').checked));if(mode==='both'||mode==='jodi')await saveRow(makeRow(slug,'jodi',r.date,start,end,lab,'',j,'',false,rj,false))}status('✅ 7-DAY WEEK SAVED + VERIFIED\n\n'+mname(slug)+'\n'+start+' → '+end,true);await loadWeek()}catch(e){status('❌ SAVE 7-DAY WEEK FAILED\n\n'+e.message,false)}}
+$('wStart').addEventListener('change',()=>{$('wEnd').value=sunday($('wStart').value);$('wLabel').value=label($('wStart').value,$('wEnd').value)});
+$('wNext').onclick=async()=>{try{const slug=$('wMarket').value;const arr=await api('/rest/v1/'+TABLE+'?select=week_start,week_end&market_slug=eq.'+encodeURIComponent(slug)+'&chart_type=eq.panel&week_start=not.is.null&order=week_start.desc&limit=1');let base=$('wStart').value||monday(localISO());if(arr[0]?.week_start)base=arr[0].week_start;const n=wdate(base,7);$('wStart').value=n;$('wEnd').value=sunday(n);$('wLabel').value=label(n,$('wEnd').value);status('✅ NEXT WEEK READY\n\n'+mname(slug)+'\n'+$('wLabel').value,true)}catch(e){status('❌ AUTO NEXT WEEK FAILED\n\n'+e.message,false)}};
+$('wPrepare').onclick=async()=>{try{const slug=$('wMarket').value,start=$('wStart').value,end=$('wEnd').value,lab=$('wLabel').value||label(start,end);if(!slug)throw Error('Market select karein.');assertHistoryWeek(start,end,'Week');let s='';for(const t of wtypes()){const x=await ensureWeek(slug,t,start,end,lab);s+=t.toUpperCase()+': '+x.created+' new rows, '+x.existing+' existing rows preserved, '+x.repaired+' week-metadata fixes\n'}await loadWeek();status('✅ WEEK CREATED / VERIFIED\n\n'+mname(slug)+'\n'+start+' → '+s+'Existing result numbers were preserved; only missing rows were inserted.',true)}catch(e){const msg=String(e?.message||e);status('❌ WEEK PREPARE FAILED\n\n'+msg+( /row.level security|permission denied|42501/i.test(msg)?'\n\nSECURITY POLICY BLOCKED THE WRITE. Run the supplied secure RLS/backup migration in Supabase, then log in again.':'') ,false)}};
+
+const AZ_TARGET_MARKETS=[
+  ['kuber-matka-day','KUBER MATKA DAY'],['new-madhur','NEW MADHUR'],['milan-day','MILAN DAY'],['kalyan','KALYAN'],
+  ['rajdhani-day','RAJDHANI DAY'],['time-bazar','TIME BAZAR'],['kuber-matka-night','KUBER MATKA NIGHT'],['new-madhur-night','NEW MADHUR NIGHT'],
+  ['milan-night','MILAN NIGHT'],['kalyan-night','KALYAN NIGHT'],['rajdhani-night','RAJDHANI NIGHT'],['main-bazar','MAIN BAZAR']
+];
+async function createTargetWeekAllMarkets(){
+  const token=await ensureToken();
+  const start=AZ_ENTRY_WEEK_START,end=AZ_ENTRY_WEEK_END,lab=label(start,end);
+  assertHistoryWeek(start,end,'Week');
+  status('Creating/verifying blank 12–18 October rows for all 12 markets. Existing result values are not changed yet...');
+  let existingCount=0,createdCount=0,verifiedCount=0;
+  const typeList='(panel,jodi)';
+  const queryWeek=(field,value)=>'/rest/v1/'+TABLE+'?select=id,market_slug,market_name,chart_type,result_date,week_start,week_end,week_label,day_name,updated_at&'+field+'=eq.'+encodeURIComponent(value)+'&chart_type=in.'+encodeURIComponent(typeList)+'&result_date=gte.'+encodeURIComponent(start)+'&result_date=lte.'+encodeURIComponent(end)+'&order=result_date.asc&limit=1000';
+  for(const [slug,name] of AZ_TARGET_MARKETS){
+    const [bySlug,byName]=await Promise.all([
+      api(queryWeek('market_slug',slug)),
+      api(queryWeek('market_name',name))
+    ]);
+    const map=new Map();
+    for(const r of (Array.isArray(byName)?byName:[])){
+      if(['panel','jodi'].includes(String(r.chart_type))&&r.result_date)map.set(String(r.chart_type)+'|'+String(r.result_date).slice(0,10),r);
+    }
+    for(const r of (Array.isArray(bySlug)?bySlug:[])){
+      if(['panel','jodi'].includes(String(r.chart_type))&&r.result_date)map.set(String(r.chart_type)+'|'+String(r.result_date).slice(0,10),r);
+    }
+    existingCount+=map.size;
+    const missing=[];
+    for(const type of ['panel','jodi']){
+      for(let i=0;i<7;i++){
+        const date=wdate(start,i),key=type+'|'+date;
+        if(map.has(key))continue;
+        missing.push({market_slug:slug,market_name:name,chart_type:type,week_label:lab,week_start:start,week_end:end,day_name:dayShort(date),result_date:date,open_panel:null,jodi:null,close_panel:null,result_text:null,red_open:false,red_jodi:false,red_close:false,published:true});
+      }
+    }
+    if(missing.length){
+      const inserted=await api('/rest/v1/'+TABLE,{method:'POST',headers:{Authorization:'Bearer '+token,Prefer:'return=representation'},body:JSON.stringify(missing)});
+      if(!Array.isArray(inserted)||inserted.length!==missing.length)throw Error(name+': inserted '+(Array.isArray(inserted)?inserted.length:0)+' of '+missing.length+' missing rows. Verify write permissions before retrying.');
+      createdCount+=inserted.length;
+    }
+    // Verify the expected 14 records. Query both identifiers because older records can be legacy-name-only.
+    const [checkSlug,checkName]=await Promise.all([api(queryWeek('market_slug',slug)),api(queryWeek('market_name',name))]);
+    const verifiedMap=new Map();
+    for(const r of [...(Array.isArray(checkName)?checkName:[]),...(Array.isArray(checkSlug)?checkSlug:[])]){
+      if(['panel','jodi'].includes(String(r.chart_type))&&r.result_date)verifiedMap.set(String(r.chart_type)+'|'+String(r.result_date).slice(0,10),r);
+    }
+    if(verifiedMap.size<14)throw Error(name+': verification shows '+verifiedMap.size+'/14 rows. Existing results were not deleted; check RLS/unique constraints before retrying.');
+    verifiedCount+=verifiedMap.size;
+  }
+  $('wMarket').value='kuber-matka-day';$('wMode').value='both';$('wStart').value=start;$('wEnd').value=end;$('wLabel').value=lab;
+  await loadWeek();
+  status('✅ TARGET WEEK CREATED/VERIFIED FOR ALL MARKETS\n\nWeek: '+start+' → '+end+'\nNew blank rows created: '+createdCount+'\nRows already present and preserved: '+existingCount+'\nVerified rows: '+verifiedCount+' (12 markets × 14 expected rows).\n\nKUBER MATKA DAY is loaded below, ready for entry. Old partial values are hidden in this editor until you save fresh data.',true);
+}
+$('wCreateTargetAll').onclick=()=>createTargetWeekAllMarkets().catch(e=>status('❌ ALL-MARKET WEEK CREATE FAILED\n\n'+(e?.message||e)+'\n\nNo existing result values were intentionally deleted by the create operation. Fix the reported RLS/constraint issue and retry.',false));
+$('wCopy').onclick=async()=>{try{const slug=$('wMarket').value,start=$('wStart').value,end=$('wEnd').value,lab=$('wLabel').value||label(start,end);assertHistoryWeek(start,end,'Week');for(const t of wtypes()){const arr=await api('/rest/v1/'+TABLE+'?select=*&market_slug=eq.'+encodeURIComponent(slug)+'&chart_type=eq.'+t+'&result_date=lt.'+encodeURIComponent(start)+'&order=week_start.desc,result_date.asc&limit=7');await ensureWeek(slug,t,start,end,lab);for(let i=0;i<7;i++){const src=arr[i]||null;if(!src)continue;await saveRow(makeRow(slug,t,wdate(start,i),start,end,lab,t==='panel'?(src.open_panel||''):'',src.jodi||'',t==='panel'?(src.close_panel||''):'',src.red_open,src.red_jodi,src.red_close))}}status('✅ PREVIOUS WEEK COPIED — REVIEW THE 7 DAYS',true);await loadWeek()}catch(e){status('❌ COPY WEEK FAILED\n\n'+e.message,false)}};
+async function scanWeeks(){const slug=$('wMarket').value,groups=new Map();for(const t of ['panel','jodi']){const arr=await api('/rest/v1/'+TABLE+'?select=week_start,week_end,week_label,result_date&market_slug=eq.'+encodeURIComponent(slug)+'&chart_type=eq.'+t+'&order=week_start.desc,result_date.asc&limit=1000');for(const r of arr){const k=r.week_start||'';if(!groups.has(k))groups.set(k,{s:k,e:r.week_end||'',l:r.week_label||'',p:0,j:0});const g=groups.get(k);g[t==='panel'?'p':'j']++;if(!g.e&&r.week_end)g.e=r.week_end;if(!g.l&&r.week_label)g.l=r.week_label;}}
+  let h='';for(const g of groups.values()){const canDelete=/^\d{4}-\d{2}-\d{2}$/.test(g.s)&&g.s>=historyWindowStartWeek()&&g.s<=monday(localISO());h+='<div class="listItem weekListRow"><div class="weekText"><b>'+escAttr(g.s||'(week_start missing)')+' → '+escAttr(g.e||'(week_end missing)')+'</b> · '+escAttr(g.l||'')+' · Panel '+g.p+'/7 · Jodi '+g.j+'/7</div><button type="button" class="btn red deleteWeekBtn" data-start="'+escAttr(g.s)+'" data-end="'+escAttr(g.e)+'" '+(canDelete?'':'disabled')+'>🗑 DELETE WEEK</button></div>';}
+  $('weekList').innerHTML=h||'<div class="listItem">No weeks found.</div>';
+  document.querySelectorAll('.deleteWeekBtn').forEach(btn=>btn.addEventListener('click',()=>deleteWeek(btn.dataset.start,btn.dataset.end,'listed')));
+  return groups.size;
+}
+async function backupSelectedWeek(){
+  const slug=$('wMarket').value,start=$('wStart').value,end=$('wEnd').value||sunday(start),mode=$('wMode').value;
+  if(!slug)throw Error('Select a market first.');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(start||'')))throw Error('Choose the week start date first.');
+  const types=mode==='both'?['panel','jodi']:[mode];
+  const rows=await api('/rest/v1/'+TABLE+'?select=*&market_slug=eq.'+encodeURIComponent(slug)+'&week_start=eq.'+encodeURIComponent(start)+'&chart_type=in.('+types.join(',')+')&order=result_date.asc&limit=1000');
+  if(!rows.length)throw Error('No rows found for this market/week/type; nothing to export.');
+  const payload={backupVersion:1,createdAt:new Date().toISOString(),market_slug:slug,market_name:mname(slug),week_start:start,week_end:end,chart_types:types,row_count:rows.length,rows};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='AZ-week-backup-'+slug+'-'+start+'-'+types.join('-')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status('✅ WEEK BACKUP DOWNLOADED\n\n'+mname(slug)+'\n'+start+' → '+end+'\nRows exported: '+rows.length+'\nNo Supabase data was changed.',true);
+}
+$('wBackup').onclick=()=>backupSelectedWeek().catch(e=>status('❌ WEEK BACKUP FAILED\n\n'+e.message,false));
+async function deleteWeek(start,end,source='selected'){
+  const slug=$('wMarket').value,mode=$('wMode').value,types=mode==='both'?['panel','jodi']:[mode];
+  if(!slug)throw Error('Select a market first.');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(start||'')))throw Error('Valid Week Start is required. Use LIST WEEKS and select a listed week.');
+  const dateEnd=end||sunday(start);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(dateEnd||''))||dateEnd<start)throw Error('Valid Week End is required.');
+  // Find the selected market/type rows by week_start OR their exact seven-day date range.
+  // Some older rows may have a missing/inconsistent week_start; date range catches those safely.
+  let rows=[];
+  for(const type of types){
+    const found=await api('/rest/v1/'+TABLE+'?select=id,market_slug,chart_type,week_start,week_end,result_date,open_panel,jodi,close_panel&market_slug=eq.'+encodeURIComponent(slug)+'&chart_type=eq.'+encodeURIComponent(type)+'&result_date=gte.'+encodeURIComponent(start)+'&result_date=lte.'+encodeURIComponent(dateEnd)+'&order=result_date.asc&limit=1000');
+    rows.push(...found);
+  }
+  // Only rows assigned to this week, or rows whose dates are within the exact selected week.
+  rows=rows.filter(r=>String(r.market_slug)===slug&&types.includes(String(r.chart_type))&&String(r.result_date||'')>=start&&String(r.result_date||'')<=dateEnd);
+  const unique=new Map(rows.filter(r=>r.id!==null&&r.id!==undefined).map(r=>[String(r.id),r])); rows=[...unique.values()];
+  if(!rows.length)throw Error('No rows found for '+mname(slug)+' · '+start+' to '+dateEnd+'. Nothing was deleted.');
+  const withValues=rows.filter(r=>[r.open_panel,r.jodi,r.close_panel].some(hasRealResultValue)).length;
+  const typeLabel=types.length===2?'Panel + Jodi':types[0].toUpperCase()+' only';
+  const promptText='DELETE WEEK CONFIRMATION\n\nMarket: '+mname(slug)+'\nWeek: '+start+' to '+dateEnd+'\nChart: '+typeLabel+'\nRows found: '+rows.length+'\nRows containing saved numbers: '+withValues+'\n\nThis permanently deletes only the listed row IDs for this market and date range. Other markets and dates outside this week are not targeted.\n\nContinue?';
+  if(!confirm(promptText))return status('Delete cancelled. No rows changed.',true);
+  const ids=rows.map(r=>String(r.id||''));
+  if(ids.some(id=>!id||!/^[A-Za-z0-9_-]+$/.test(id)))throw Error('Some row IDs were invalid; deletion blocked for safety. No delete request was sent.');
+  const token=await ensureToken(); let deleted=0;
+  // Smaller batches are more reliable with PostgREST and make errors easier to diagnose.
+  for(let i=0;i<ids.length;i+=50){
+    const batch=ids.slice(i,i+50);
+    const deletedRows=await api('/rest/v1/'+TABLE+'?id=in.('+batch.join(',')+')&market_slug=eq.'+encodeURIComponent(slug)+'&chart_type=in.('+types.join(',')+')',{method:'DELETE',headers:{Authorization:'Bearer '+token,Prefer:'return=representation'}});
+    const affected=Array.isArray(deletedRows)?deletedRows.length:0;
+    deleted+=affected;
+    if(affected!==batch.length){
+      throw Error('Supabase DELETE removed '+affected+' of '+batch.length+' rows in this batch. The usual cause is a Row Level Security DELETE policy whose allowed admin email does not match the signed-in account, or a missing DELETE grant. Run AZ_FIX_WEEK_DELETE_RLS.sql in the SQL Editor of the Supabase project configured in this panel, then sign in again and retry. Rows confirmed deleted so far: '+deleted+'.');
+    }
+  }
+  const remain=await api('/rest/v1/'+TABLE+'?select=id,chart_type,result_date&market_slug=eq.'+encodeURIComponent(slug)+'&result_date=gte.'+encodeURIComponent(start)+'&result_date=lte.'+encodeURIComponent(dateEnd)+'&chart_type=in.('+types.join(',')+')&limit=1000');
+  if(remain.length)throw Error('Delete verification failed: '+remain.length+' rows remain in the selected market/date/chart range. Confirm the DELETE RLS policy and signed-in admin email in Supabase. Rows confirmed deleted: '+deleted+'.');
+  if($('wStart').value===start){$('weekEditor').style.display='none';$('weekEditor').innerHTML='';weekRows=[];}
+  await scanWeeks();
+  status('✅ WEEK DELETED + VERIFIED\n\n'+mname(slug)+'\n'+start+' → '+dateEnd+'\n'+typeLabel+'\nDeleted rows: '+deleted+' ('+withValues+' had numbers). Other markets and dates outside this week were not targeted.',true);
+}
+$('wScan').onclick=async()=>{try{const n=await scanWeeks();status('✅ WEEK SCAN COMPLETE — '+n+' weeks',true)}catch(e){status('❌ WEEK SCAN FAILED\n\n'+e.message,false)}};
+$('wDelete').onclick=async()=>{try{const start=$('wStart').value,end=$('wEnd').value||sunday(start);await deleteWeek(start,end,'selected')}catch(e){status('❌ WEEK DELETE FAILED\n\n'+e.message,false)}};
+const ctlDates={GOLDEN:'2999-01-01',UPDATES:'2999-01-02',LOADING:'2999-01-03',HOLIDAY:'2999-01-04',LATEST_UPDATES:'2999-01-05',CHART_HEADER:'2999-01-06'};const ctlTypes={GOLDEN:'control_golden_ank',UPDATES:'control_days_updates',LOADING:'control_loading',HOLIDAY:'control_holiday',LATEST_UPDATES:'control_latest_updates',CHART_HEADER:'control_chart_header'};async function saveControl(kind,value){const d=ctlDates[kind],type=ctlTypes[kind];const row={market_slug:CONTROL_SLUG,market_name:'SITE CONTROL',chart_type:type,week_label:'SITE CONTROL',week_start:d,week_end:d,day_name:kind,result_date:d,open_panel:null,jodi:null,close_panel:null,result_text:String(value??''),red_open:false,red_jodi:false,red_close:false,published:true};const existing=await exact(CONTROL_SLUG,type,d);if(existing?.id){const t=await ensureToken();return await api('/rest/v1/'+TABLE+'?id=eq.'+encodeURIComponent(existing.id),{method:'PATCH',headers:{Authorization:'Bearer '+t,Prefer:'return=representation'},body:JSON.stringify(row)})}return await saveRow(row)}
+async function readControl(kind){return await exact(CONTROL_SLUG,ctlTypes[kind],ctlDates[kind])}
+$('healthCheck').onclick=async()=>{try{const kinds=['GOLDEN','UPDATES','LOADING','HOLIDAY','LATEST_UPDATES','CHART_HEADER'];let h='';for(const k of kinds){const r=await readControl(k);h+='<div class="listItem"><b>'+k+'</b> — '+(r?'✅ FOUND':'❌ MISSING')+(r?' · updated '+(r.updated_at||''):'')+'</div>';}$('healthList').innerHTML=h;status('✅ CONTROL HEALTH CHECK COMPLETE',true)}catch(e){status('❌ CONTROL HEALTH CHECK FAILED\n\n'+e.message,false)}};
+$('hhMarket').innerHTML=$('qMarket').innerHTML;$('hhMarket').value=$('qMarket').value;latestEditorRender([]);$('latestLoad').onclick=loadLatestUpdates;$('latestSave').onclick=saveLatestUpdates;$('latestClear').onclick=async()=>{try{latestEditorRender([]);await saveControl('LATEST_UPDATES',JSON.stringify([]));status('✅ LATEST UPDATES CLEARED',true)}catch(e){status('❌ LATEST UPDATES CLEAR FAILED\n\n'+e.message,false)}};$('hhLoad').onclick=loadHeaderResult;$('hhSave').onclick=saveHeaderResult;$('hhClear').onclick=clearHeaderResult;$('hhType').onchange=loadHeaderResult;$('hhMarket').onchange=loadHeaderResult;
+$('gSave').onclick=async()=>{try{const v=$('gValue').value.trim();if(!v)throw Error('Golden Ank cannot be empty.');await saveControl('GOLDEN',v);status('✅ GOLDEN ANK SAVED',true)}catch(e){status('❌ GOLDEN ANK FAILED\n\n'+e.message,false)}};$('gLoad').onclick=async()=>{try{const r=await readControl('GOLDEN');$('gValue').value=r?.result_text||'';status(r?'✅ GOLDEN ANK LOADED':'NO GOLDEN ANK ROW',!!r)}catch(e){status('❌ GOLDEN LOAD FAILED\n\n'+e.message,false)}};$('gClear').onclick=async()=>{try{await saveControl('GOLDEN','');$('gValue').value='';status('✅ GOLDEN ANK CLEARED',true)}catch(e){status('❌ GOLDEN CLEAR FAILED\n\n'+e.message,false)}};
+$('uSave').onclick=async()=>{try{await saveControl('UPDATES',$('uValue').value);status('✅ DAYS UPDATES SAVED',true)}catch(e){status('❌ DAYS UPDATES FAILED\n\n'+e.message,false)}};$('uLoad').onclick=async()=>{try{const r=await readControl('UPDATES');$('uValue').value=r?.result_text||'';status(r?'✅ DAYS UPDATES LOADED':'NO DAYS UPDATES ROW',!!r)}catch(e){status('❌ DAYS UPDATES LOAD FAILED\n\n'+e.message,false)}};
+function loadPayload(forceEnabled=null){return buildLoadingPayload(forceEnabled)}$('lStart').onclick=async()=>{try{$('lEnabled').value='1';$('lFullPage').checked=true;await saveControl('LOADING',JSON.stringify(loadPayload()));status('✅ FULL PAGE LOADING STARTED (MANUAL)',true)}catch(e){status('❌ LOADING START FAILED\n\n'+e.message,false)}};$('lStop').onclick=async()=>{try{$('lEnabled').value='0';$('lFullPage').checked=false;await saveControl('LOADING',JSON.stringify(loadPayload()));liveQueue.forEach(x=>x.status='FINAL');renderLive();status('✅ FULL PAGE LOADING STOPPED — MARKET SMART LOADING REMAINS ACTIVE',true)}catch(e){status('❌ LOADING STOP FAILED\n\n'+e.message,false)}};$('lSave').onclick=async()=>{try{await saveControl('LOADING',JSON.stringify(loadPayload()));status('✅ LOADING SETTINGS SAVED',true)}catch(e){status('❌ LOADING SAVE FAILED\n\n'+e.message,false)}};$('lLoad').onclick=async()=>{try{const r=await readControl('LOADING');if(!r)throw Error('No loading settings found.');const p=JSON.parse(r.result_text||'{}')||{};$('lEnabled').value=p.enabled?'1':'0';$('lMessage').value=p.message||'RESULT UPDATING — PLEASE WAIT...';$('lAuto').value=p.autoHideSeconds??10;$('lFullPage').checked=p.fullPageManual===true;applySmartForm(p);status('✅ LOADING + SMART SETTINGS LOADED',true)}catch(e){status('❌ LOADING LOAD FAILED\n\n'+e.message,false)}};
+async function readHolidayMap(){const r=await readControl('HOLIDAY');holidayMap=r?(()=>{try{return JSON.parse(r.result_text||'{}')}catch{return {}}})():{};return holidayMap}$('hSave').onclick=async()=>{try{const s=$('hMarket').value,date=$('hDate').value;if(!date)throw Error('Holiday date required.');await readHolidayMap();holidayMap[s]={enabled:$('hEnabled').value==='1',date,text:$('hMessage').value.trim()||'HOLIDAY'};await saveControl('HOLIDAY',JSON.stringify(holidayMap));renderHoliday();status('✅ HOLIDAY SAVED — '+mname(s),true)}catch(e){status('❌ HOLIDAY SAVE FAILED\n\n'+e.message,false)}};$('hLoad').onclick=async()=>{try{await readHolidayMap();const s=$('hMarket').value,p=holidayMap[s];if(!p)throw Error('No holiday saved for '+mname(s));$('hEnabled').value=p.enabled?'1':'0';$('hDate').value=p.date||localISO();$('hMessage').value=p.text||'HOLIDAY';renderHoliday();status('✅ HOLIDAY LOADED',true)}catch(e){status('❌ HOLIDAY LOAD FAILED\n\n'+e.message,false)}};$('hClear').onclick=async()=>{try{await readHolidayMap();delete holidayMap[$('hMarket').value];await saveControl('HOLIDAY',JSON.stringify(holidayMap));renderHoliday();status('✅ HOLIDAY CLEARED',true)}catch(e){status('❌ HOLIDAY CLEAR FAILED\n\n'+e.message,false)}};function renderHoliday(){let h='';for(const [s,p] of Object.entries(holidayMap))h+='<div class="listItem"><b>'+mname(s)+'</b> · '+(p.date||'')+' · '+(p.enabled?'ON':'OFF')+' · '+(p.text||'')+'</div>';$('hList').innerHTML=h||'<div class="listItem">No saved holidays.</div>'}
+renderSmartTimings();
+$('smartSave').onclick=async()=>{try{const p=buildLoadingPayload(null);await saveControl('LOADING',JSON.stringify(p));applySmartForm(p);status('✅ SMART MARKET AUTOMATION SAVED + VERIFIED',true)}catch(e){status('❌ SMART SETTINGS SAVE FAILED\n\n'+e.message,false)}};
+$('smartLoad').onclick=async()=>{try{const ok=await loadSmartSettingsIntoForm();status(ok?'✅ SMART SETTINGS LOADED':'NO SMART SETTINGS SAVED — DEFAULTS SHOWN',ok)}catch(e){status('❌ SMART SETTINGS LOAD FAILED\n\n'+e.message,false)}};
+$('smartReset').onclick=()=>{applySmartForm({smartMarketEnabled:true,smartPreMinutes:10,smartPostMinutes:10,marketTimings:{}});status('✅ DEFAULT SMART TIMINGS RESTORED — PRESS SAVE TO APPLY',true)};
+function latestEditorRender(items){const box=$('latestEditor');if(!box)return;let h='';for(let i=0;i<12;i++){const it=items?.[i]||{};h+='<div class="latestItem"><b>Update '+(i+1)+'</b><label>Title</label><input id="luT'+i+'" value="'+String(it.title||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')+'"><label>Message</label><textarea id="luM'+i+'" rows="3">'+String(it.text||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</textarea></div>'}box.innerHTML=h;}
+async function loadLatestUpdates(){try{const r=await readControl('LATEST_UPDATES');let arr=[];if(r){try{arr=JSON.parse(r.result_text||'[]')}catch(e){arr=[]}}arr=cleanLatestItems(arr);latestEditorRender(Array.isArray(arr)?arr:[]);status(r?'✅ LATEST UPDATES LOADED':'NO LATEST UPDATES SAVED',!!r)}catch(e){status('❌ LATEST UPDATES LOAD FAILED\n\n'+e.message,false)}}
+async function saveLatestUpdates(){try{const arr=[];for(let i=0;i<12;i++)arr.push({title:$('luT'+i)?.value.trim()||'',text:$('luM'+i)?.value.trim()||''});await saveControl('LATEST_UPDATES',JSON.stringify(cleanLatestItems(arr)));status('✅ LATEST UPDATES SAVED + VERIFIED',true)}catch(e){status('❌ LATEST UPDATES SAVE FAILED\n\n'+e.message,false)}}
+function hhKey(slug,type){return slug+'|'+type}
+async function loadHeaderResult(){try{const r=await readControl('CHART_HEADER');let map={};if(r){try{map=JSON.parse(r.result_text||'{}')}catch(e){map={}}}$('hhValue').value=map[hhKey($('hhMarket').value,$('hhType').value)]||'';status(r?'✅ CHART HEADING RESULT LOADED':'NO CHART HEADING RESULT SAVED',!!r)}catch(e){status('❌ HEADING RESULT LOAD FAILED\n\n'+e.message,false)}}
+async function saveHeaderResult(){try{let r=await readControl('CHART_HEADER'),map={};if(r){try{map=JSON.parse(r.result_text||'{}')}catch(e){map={}}}map[hhKey($('hhMarket').value,$('hhType').value)]=$('hhValue').value.trim();await saveControl('CHART_HEADER',JSON.stringify(map));status('✅ CHART HEADING RESULT SAVED + VERIFIED',true)}catch(e){status('❌ HEADING RESULT SAVE FAILED\n\n'+e.message,false)}}
+async function clearHeaderResult(){try{let r=await readControl('CHART_HEADER'),map={};if(r){try{map=JSON.parse(r.result_text||'{}')}catch(e){map={}}}delete map[hhKey($('hhMarket').value,$('hhType').value)];await saveControl('CHART_HEADER',JSON.stringify(map));$('hhValue').value='';status('✅ CHART HEADING RESULT CLEARED',true)}catch(e){status('❌ HEADING RESULT CLEAR FAILED\n\n'+e.message,false)}}
+
+function renderLive(){$('liveList').innerHTML=liveQueue.map(x=>'<div class="listItem"><b>'+mname(x.market)+'</b> · '+x.date+' · '+(x.value||'—')+' · <span class="badge '+(x.status==='FINAL'?'ok':'warn')+'">'+x.status+'</span></div>').join('')||'<div class="listItem">No active update.</div>'}$('liveStart').onclick=async()=>{try{await saveControl('LOADING',JSON.stringify(loadPayload(true)));liveQueue.forEach(x=>x.status='UPDATING');renderLive();status('✅ LIVE LOADING STARTED',true)}catch(e){status('❌ LIVE START FAILED\n\n'+e.message,false)}};$('liveStop').onclick=async()=>{try{await saveControl('LOADING',JSON.stringify(loadPayload(false)));liveQueue.forEach(x=>x.status='FINAL');renderLive();status('✅ LIVE QUEUE FINALIZED',true)}catch(e){status('❌ LIVE STOP FAILED\n\n'+e.message,false)}};$('liveClear').onclick=()=>{liveQueue=[];renderLive();status('✅ LIVE QUEUE CLEARED',true)};
+$('testBtn').onclick=async()=>{try{const r=await api('/rest/v1/'+TABLE+'?select=market_slug,chart_type,result_text,updated_at&limit=5');$('connPill').textContent='DATABASE: CONNECTED';$('connPill').style.background='#1e9c62';status('✅ DATABASE READ OK\nRows: '+r.length,true)}catch(e){$('connPill').textContent='DATABASE: READ FAILED';$('connPill').style.background='#c94b4b';status('❌ DATABASE TEST FAILED\n\n'+e.message,false)}};$('loginBtn').onclick=async()=>{try{await ensureToken();status('✅ ADMIN SESSION READY',true)}catch(e){status('❌ LOGIN FAILED\n\n'+e.message,false)}};
+$('cloudTest').onclick=async()=>{try{const a=await api('/rest/v1/'+TABLE+'?select=market_slug,chart_type&limit=5');const t=await ensureToken();const b=await api('/rest/v1/'+TABLE+'?select=id&limit=1',{headers:{Authorization:'Bearer '+t}});status('✅ FULL DATABASE TEST OK\n\nAnonymous rows: '+a.length+'\nAdmin rows: '+b.length,true)}catch(e){status('❌ FULL DATABASE TEST FAILED\n\n'+e.message,false)}};$('cloudControls').onclick=async()=>{try{const a=await api('/rest/v1/'+TABLE+'?select=market_slug,chart_type,day_name,result_text,updated_at&market_slug=eq.'+encodeURIComponent(CONTROL_SLUG)+'&order=updated_at.desc&limit=50');status('✅ CONTROL ROWS READ\n\n'+JSON.stringify(a,null,2),true)}catch(e){status('❌ CONTROL READ FAILED\n\n'+e.message,false)}};$('cloudJodi').onclick=async()=>{try{const r=await exact($('qMarket').value,'jodi',$('qDate').value);status(r?'✅ JODI ROW FOUND\n\n'+JSON.stringify(r,null,2):'NO JODI ROW FOUND',!!r)}catch(e){status('❌ JODI READ FAILED\n\n'+e.message,false)}};
+$('xLoad').onclick=async()=>{try{const s=$('xMarket').value,d=$('xDate').value,t=$('xType').value;const r=await exact(s,t==='both'?'panel':t,d);if(!r)throw Error('No row found.');let j=r;if(t==='both'){j=await exact(s,'jodi',d).catch(()=>null)||r}$('xRedOpen').checked=!!r.red_open;$('xRedJodi').checked=!!(j.red_jodi||r.red_jodi);$('xRedClose').checked=!!r.red_close;status('✅ RED SETTINGS LOADED',true)}catch(e){status('❌ RED LOAD FAILED\n\n'+e.message,false)}};$('xSave').onclick=async()=>{try{const s=$('xMarket').value,d=$('xDate').value,t=$('xType').value,body={red_open:$('xRedOpen').checked,red_jodi:$('xRedJodi').checked,red_close:$('xRedClose').checked};if(t==='both'){await patchExact(s,'panel',d,body);await patchExact(s,'jodi',d,{red_open:false,red_jodi:body.red_jodi,red_close:false});}else if(t==='panel'){await patchExact(s,'panel',d,body)}else{await patchExact(s,'jodi',d,{red_open:false,red_jodi:body.red_jodi,red_close:false})}status('✅ RED SETTINGS SAVED + VERIFIED\n\nPanel/Jodi red state synced where selected.',true)}catch(e){status('❌ RED SAVE FAILED\n\n'+e.message,false)}};
+
+// ===== V10 Historical Data Editor =====
+function histSetDates(date){if(!date)return;$('histDay').value=dayShort(date);$('histStart').value=monday(date);$('histEnd').value=sunday(date);$('histLabel').value=label($('histStart').value,$('histEnd').value)}
+function histClearForm(){['histOpen','histJodi','histClose'].forEach(id=>$(id).value='');['histRedOpen','histRedJodi','histRedClose'].forEach(id=>$(id).checked=false);$('histStatus').textContent='Form cleared. Select a date and LOAD EXISTING.'}
+async function histLoadOne(){try{const slug=$('histMarket').value,type=$('histType').value==='jodi'?'jodi':'panel',date=$('histDate').value;assertHistoryDate(date,'Historical date');histSetDates(date);const p=await exact(slug,'panel',date),j=await exact(slug,'jodi',date);const r=type==='jodi'?(j||p):(p||j);if(!r){$('histStatus').textContent='No existing row found — this date is blank. You can enter values and SAVE to create it.';$('histOpen').value='';$('histJodi').value='';$('histClose').value='';$('histRedOpen').checked=false;$('histRedJodi').checked=false;$('histRedClose').checked=false;return}
+$('histOpen').value=p?.open_panel||'';$('histJodi').value=(p?.jodi||j?.jodi)||'';$('histClose').value=dbInput(p?.close_panel);$('histClearClose').checked=isBlankMarker(p?.close_panel);$('histStart').value=r.week_start||$('histStart').value;$('histEnd').value=r.week_end||$('histEnd').value;$('histLabel').value=r.week_label||label($('histStart').value,$('histEnd').value);$('histDay').value=r.day_name||dayShort(date);$('histRedOpen').checked=!!(p?.red_open);$('histRedJodi').checked=!!(p?.red_jodi||j?.red_jodi);$('histRedClose').checked=!!(p?.red_close);$('histStatus').textContent='✅ Existing row loaded. Edit values and SAVE HISTORICAL CHANGE.'}catch(e){$('histStatus').textContent='❌ LOAD FAILED — '+e.message}}
+async function histSaveOne(){try{const slug=$('histMarket').value,mode=$('histType').value,date=$('histDate').value,start=$('histStart').value||monday(date),end=$('histEnd').value||sunday(date),lab=$('histLabel').value||label(start,end),o=$('histOpen').value.trim(),j=$('histJodi').value.trim(),c=$('histClose').value.trim(),ro=$('histRedOpen').checked,rj=$('histRedJodi').checked,rc=$('histRedClose').checked;assertHistoryDate(date,'Historical date');if(!o&&!j&&!c)throw Error('Enter at least one result value.');if(mode==='both'||mode==='panel')await saveRow(withClearClose(makeRow(slug,'panel',date,start,end,lab,o,j,c,ro,rj,rc),$('histClearClose').checked));if(mode==='both'||mode==='jodi')await saveRow(makeRow(slug,'jodi',date,start,end,lab,'',j,'',false,rj,false));$('histStatus').textContent='✅ HISTORICAL DATA SAVED — '+mname(slug)+' · '+date+' · '+dayShort(date);await histLoadOne()}catch(e){$('histStatus').textContent='❌ SAVE FAILED — '+e.message}}
+$('histDate').addEventListener('change',()=>histSetDates($('histDate').value));
+$('histLoad').onclick=histLoadOne;$('histSave').onclick=histSaveOne;$('histClear').onclick=histClearForm;$('histWeek').onclick=()=>{try{$('wMarket').value=$('histMarket').value;$('wStart').value=$('histStart').value||monday($('histDate').value);$('wEnd').value=$('histEnd').value||sunday($('wStart').value);$('wLabel').value=$('histLabel').value||label($('wStart').value,$('wEnd').value);showSec('weeks');loadWeek().catch(e=>status('❌ WEEK LOAD FAILED\n\n'+e.message,false))}catch(e){status('❌ OPEN WEEK FAILED\n\n'+e.message,false)}};
+function escAttr(v){return String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+async function histBulkLoad(){try{const slug=$('histMarket').value,from=$('histFrom').value,to=$('histTo').value,mode=$('histBulkType').value;if(!from||!to||from>to)throw Error('Valid From/To dates required.');assertHistoryDate(from,'From date');assertHistoryDate(to,'To date');const arr=await api('/rest/v1/'+TABLE+'?select=*&market_slug=eq.'+encodeURIComponent(slug)+'&result_date=gte.'+encodeURIComponent(from)+'&result_date=lte.'+encodeURIComponent(to)+'&chart_type=in.(panel,jodi)&order=result_date.asc&limit=5000');const byP=new Map(),byJ=new Map();for(const r of arr)(r.chart_type==='panel'?byP:byJ).set(String(r.result_date).slice(0,10),r);const a=[],d=new Date(from+'T12:00:00'),z=new Date(to+'T12:00:00');while(d<=z){const k=d.toISOString().slice(0,10),p=byP.get(k),j=byJ.get(k),r=p||j;a.push({date:k,day:dayShort(k),start:r?.week_start||monday(k),end:r?.week_end||sunday(k),label:r?.week_label||label(monday(k),sunday(k)),open:p?.open_panel||'',jodi:p?.jodi||j?.jodi||'',close:dbInput(p?.close_panel),cc:isBlankMarker(p?.close_panel),ro:!!p?.red_open,rj:!!(p?.red_jodi||j?.red_jodi),rc:!!p?.red_close});d.setDate(d.getDate()+1)}let h='<table class="weekTable"><thead><tr><th>Date</th><th>Day</th><th>Open</th><th>Jodi</th><th>Close</th><th>R Open</th><th>R Jodi</th><th>R Close</th><th>Clear Close</th></tr></thead><tbody>';a.forEach((r,i)=>{h+='<tr data-hi="'+i+'"><td class="rowday">'+r.date+'</td><td class="rowday">'+r.day+'</td><td><input data-hf="o" value="'+escAttr(r.open)+'"></td><td><input data-hf="j" value="'+escAttr(r.jodi)+'"></td><td><input data-hf="c" value="'+escAttr(r.close)+'"></td><td><input data-hf="ro" type="checkbox" '+(r.ro?'checked':'')+'></td><td><input data-hf="rj" type="checkbox" '+(r.rj?'checked':'')+'></td><td><input data-hf="rc" type="checkbox" '+(r.rc?'checked':'')+'></td><td><input data-hf="cc" type="checkbox" aria-label="Clear saved Close if blank" '+(r.cc?'checked':'')+'></td></tr>'});h+='</tbody></table>';$('histBulkWrap').innerHTML=h;$('histBulkWrap').style.display='block';window.histBulkRows=a;status('✅ HISTORY LOADED — '+a.length+' dates ready for editing',true)}catch(e){status('❌ HISTORY LOAD FAILED\n\n'+e.message,false)}}
+async function histBulkSave(){try{const slug=$('histMarket').value,mode=$('histBulkType').value,trs=[...$('histBulkWrap').querySelectorAll('tbody tr')];if(!trs.length)throw Error('Load history first.');for(const tr of trs){const r=window.histBulkRows[Number(tr.dataset.hi)];assertHistoryDate(r.date,'Historical date');const v=f=>tr.querySelector('[data-hf="'+f+'"]');const o=v('o').value.trim(),j=v('j').value.trim(),c=v('c').value.trim(),ro=v('ro').checked,rj=v('rj').checked,rc=v('rc').checked;if(mode==='both'||mode==='panel')await saveRow(withClearClose(makeRow(slug,'panel',r.date,r.start,r.end,r.label,o,j,c,ro,rj,rc),v('cc').checked));if(mode==='both'||mode==='jodi')await saveRow(makeRow(slug,'jodi',r.date,r.start,r.end,r.label,'',j,'',false,rj,false))}status('✅ ALL HISTORICAL CHANGES SAVED — '+trs.length+' dates',true);await histBulkLoad()}catch(e){status('❌ HISTORY SAVE FAILED\n\n'+e.message,false)}}
+$('histBulkLoad').onclick=histBulkLoad;$('histBulkSave').onclick=histBulkSave;
+// ===== V10 Market Coverage Audit =====
+$('auditRun').onclick=async()=>{try{const markets=[...$('qMarket').options].map(o=>({slug:o.value,name:o.textContent.trim()}));let html='';let ready=0;for(const m of markets){const [pAll,jAll,pToday,jToday]=await Promise.all([
+ api('/rest/v1/'+TABLE+'?select=result_date,updated_at&market_slug=eq.'+encodeURIComponent(m.slug)+'&chart_type=eq.panel&order=result_date.desc&limit=1'),
+ api('/rest/v1/'+TABLE+'?select=result_date,updated_at&market_slug=eq.'+encodeURIComponent(m.slug)+'&chart_type=eq.jodi&order=result_date.desc&limit=1'),
+ exact(m.slug,'panel',localISO()), exact(m.slug,'jodi',localISO())]);
+ const lp=pAll[0]?.result_date||'—',lj=jAll[0]?.result_date||'—';const today=(pToday||jToday)?'✅ TODAY ROW':'○ No today row';const wired=(pAll[0]&&jAll[0]);if(wired)ready++;html+='<div class="listItem"><b>'+m.name+'</b> · Panel: '+lp+' · Jodi: '+lj+' · '+today+' · '+(wired?'✅ DB READY':'❌ MISSING PANEL/JODI')+'</div>'}
+ $('auditList').innerHTML=html;status('✅ MARKET AUDIT COMPLETE — '+ready+'/'+markets.length+' markets have both Panel + Jodi history rows.',true)}catch(e){status('❌ MARKET AUDIT FAILED\n\n'+e.message,false)}};
+
+// Data safety shortcut: opens a read-only database audit + JSON backup utility.
+(function addSafetyShortcut(){try{const b=document.createElement('button');b.type='button';b.textContent='🛡️ DATA BACKUP & HEALTH CHECK';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:99999;background:#0f766e;color:#fff;border:0;border-radius:10px;padding:12px 14px;font-weight:800;box-shadow:0 4px 18px #0003;cursor:pointer';b.onclick=()=>window.open('AZ_DATA_SAFETY_TOOL.html','_blank','noopener');document.body.appendChild(b)}catch(e){console.warn('Safety shortcut unavailable',e)}})();
+</script><script id="az-star-and-history-extension-v20">
+(function(){
+  'use strict';
+  const STAR_MAP_KEY='__az_star_overrides_v1';
+  const starKey=(slug,date,type,field)=>String(slug)+'|'+String(date)+'|'+String(type)+'|'+String(field);
+  function parseHeaderMap(row){if(!row)return {};try{const p=JSON.parse(row.result_text||'{}');return p&&typeof p==='object'&&!Array.isArray(p)?p:{}}catch(_){return {}}}
+  async function readStarState(){const row=await readControl('CHART_HEADER');const map=parseHeaderMap(row);return {map,stars:(map[STAR_MAP_KEY]&&typeof map[STAR_MAP_KEY]==='object')?map[STAR_MAP_KEY]:{},row};}
+  function currentStarTarget(){return $('sTarget').value==='jodi'?'jodi':'panel'}
+  function currentStarFields(){const type=currentStarTarget();return type==='jodi'?['jodi']:['open','jodi','close'];}
+  function starControlsEnable(){const jodiOnly=currentStarTarget()==='jodi';$('sStarOpen').disabled=jodiOnly;$('sStarClose').disabled=jodiOnly;$('sStarJodi').disabled=false;if(jodiOnly){$('sStarOpen').checked=false;$('sStarClose').checked=false;}}
+  async function loadStarSettings(){
+    try{
+      const slug=$('sMarket').value,date=$('sDate').value,type=currentStarTarget();
+      if(!slug||!date)throw Error('Market aur date select karein.');
+      starControlsEnable();
+      const {stars}=await readStarState();
+      $('sStarOpen').checked=type==='panel'&&stars[starKey(slug,date,type,'open')]===true;
+      $('sStarJodi').checked=stars[starKey(slug,date,type,'jodi')]===true;
+      $('sStarClose').checked=type==='panel'&&stars[starKey(slug,date,type,'close')]===true;
+      status('✅ STAR SETTINGS LOADED\n'+mname(slug)+' · '+date+' · '+(type==='panel'?'Panel Chart':'Jodi Chart'),true);
+    }catch(e){status('❌ STAR SETTINGS LOAD FAILED\n\n'+(e.message||e),false);}
+  }
+  async function saveStarSettings(clearAll=false){
+    try{
+      const slug=$('sMarket').value,date=$('sDate').value,type=currentStarTarget();
+      if(!slug||!date)throw Error('Market aur date select karein.');
+      const {map,stars}=await readStarState();
+      const fields=type==='jodi'?['jodi']:['open','jodi','close'];
+      const checked={open:$('sStarOpen').checked,jodi:$('sStarJodi').checked,close:$('sStarClose').checked};
+      for(const field of fields){const key=starKey(slug,date,type,field);if(clearAll||!checked[field])delete stars[key];else stars[key]=true;}
+      map[STAR_MAP_KEY]=stars;
+      await saveControl('CHART_HEADER',JSON.stringify(map));
+      const verify=await readStarState();
+      for(const field of fields){const key=starKey(slug,date,type,field),want=!clearAll&&checked[field];if((verify.stars[key]===true)!==want)throw Error('Save verify failed for '+field+'. Please retry and check the database connection.');}
+      status((clearAll?'✅ ALL STARS REMOVED FOR SELECTED DATE':'✅ STAR / UNSTAR SETTINGS SAVED + VERIFIED')+'\n\n'+mname(slug)+' · '+date+' · '+(type==='panel'?'Panel Chart':'Jodi Chart')+'\nResult numbers are unchanged in the database.',true);
+    }catch(e){status('❌ STAR SAVE FAILED\n\n'+(e.message||e),false);}
+  }
+  // Populate options from the existing market list, keeping the market names/slugs identical.
+  const market=$('sMarket');if(market){market.innerHTML=$('qMarket').innerHTML;market.value=$('qMarket').value;}
+  $('sDate').value=localISO();
+  $('sTarget').onchange=()=>{starControlsEnable();loadStarSettings();};
+  $('sMarket').onchange=loadStarSettings;$('sDate').onchange=loadStarSettings;
+  $('sLoad').onclick=loadStarSettings;$('sSave').onclick=()=>saveStarSettings(false);$('sClear').onclick=()=>{if(confirm('Remove stars only for this selected market/date/chart? The saved numbers will not be changed.'))saveStarSettings(true)};
+  starControlsEnable();
+
+  // Reliable one-click extension: find the latest week in Supabase, prepare the next week
+  // for the selected mode, and open its editor. Existing rows are counted, never replaced.
+  $('wExtendLatest').onclick=async()=>{
+    try{
+      const slug=$('wMarket').value;if(!slug)throw Error('Market select karein.');
+      status('Checking latest saved week…');
+      const arr=await api('/rest/v1/'+TABLE+'?select=week_start,week_end&market_slug=eq.'+encodeURIComponent(slug)+'&chart_type=in.(panel,jodi)&week_start=not.is.null&order=week_start.desc&limit=1000');
+      const starts=(Array.isArray(arr)?arr:[]).map(r=>String(r.week_start||'').slice(0,10)).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
+      const latest=starts.length?starts[starts.length-1]:monday(localISO());
+      const start=wdate(latest,7),end=sunday(start),lab=label(start,end);
+      $('wStart').value=start;$('wEnd').value=end;$('wLabel').value=lab;
+      let report='';
+      for(const type of wtypes()){
+        const res=await ensureWeek(slug,type,start,end,lab);
+        report+=type.toUpperCase()+': '+res.created+' new rows, '+res.existing+' existing rows preserved, '+res.repaired+' metadata fixes\n';
+      }
+      await loadWeek();
+      status('✅ NEXT WEEK CREATED + EDITOR READY\n\n'+mname(slug)+'\n'+start+' → '+end+'\n'+report+'Fill the fields and press SAVE 7-DAY WEEK. The public chart will append this week when the website refreshes.',true);
+    }catch(e){status('❌ NEXT WEEK CREATION FAILED\n\n'+(e.message||e),false);}
+  };
+})();
+</script></body></html>
